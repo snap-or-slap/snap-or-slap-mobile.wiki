@@ -1,12 +1,14 @@
 <a id="top"></a>
 
 # A1 — User Flows (Luồng người dùng)
+
 > **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*  
 > Tài liệu này mô tả các user flow quan trọng của MVP dựa trên SRS v1.0.0: Formation Flow, Core Loop (Check-in/Reject/Hearts), Slap (P2P Push), và Widget states.
 
 ---
 
 ## Mục lục
+
 1. [Flow 1 — Kết bạn (Friends: Accept/Decline)](#flow-1--kết-bạn-friends-acceptdecline)  
 2. [Flow 2 — Tạo Challenge + Formation (Strict Invitation)](#flow-2--tạo-challenge--formation-strict-invitation)  
 3. [Flow 3 — Core Loop: Check-in → Peer Review (Reject) → Reset Step → Hearts](#flow-3--core-loop-check-in--peer-review-reject--reset-step--hearts)  
@@ -18,11 +20,14 @@
 ## Flow 1 — Kết bạn (Friends: Accept/Decline)
 
 ### Mục tiêu
+
 Thiết lập mối quan hệ **Friends (2 chiều)** để:
+
 - xem profile, lịch sử hoạt động
 - mời trực tiếp vào Challenge (không có invite link công khai)
 
 ### Mermaid diagram
+
 ```mermaid
 flowchart TD
   A[User mở tab Friends] --> B[Gửi lời mời kết bạn]
@@ -36,9 +41,11 @@ flowchart TD
 ## Flow 2 — Tạo Challenge + Formation (Strict Invitation)
 
 ### Mục tiêu
+
 Host tạo Challenge, mời tối thiểu 1 người từ Friends List. Challenge ở trạng thái FORMATION cho tới khi đủ accept.
 
 ### Mermaid diagram
+
 ```mermaid
 flowchart TD
   A[Tab Challenges] --> B[Nhấn + Create Challenge]
@@ -57,10 +64,10 @@ flowchart TD
   M -->|Không| O[Challenge bị hủy tự động]
 ```
 
-
 ## Flow 3 — Core Loop: Check-in → Peer Review (Reject) → Reset Step → Hearts
 
 ### Mục tiêu
+
 Trong mỗi Step:
 
 - mỗi người upload 01 ảnh (Rule of Proof)
@@ -70,6 +77,7 @@ Trong mỗi Step:
 - đến giờ Reset: nếu còn người PENDING → trừ Heart
 
 ### Mermaid diagram
+
 ```mermaid
 flowchart TD
   A[Challenge ACTIVE] --> B[Mở Challenge View]
@@ -106,13 +114,14 @@ Rule of Proof: mỗi Task/Step chỉ 01 ảnh để chứng minh kết quả cu�
 - Hearts: fail step → trừ 1 Heart. Heart = 0 → Game Over.
 
 
-
 ## Flow 4 — Slap (P2P Push Notification)
 
 ### Mục tiêu
+
 Tăng áp lực xã hội đúng lúc bằng hành động Slap đối với thành viên PENDING.
 
 ### Mermaid diagram
+
 ```mermaid
 flowchart TD
   A[Challenge View - Step hiện tại] --> B[Danh sách thành viên + trạng thái]
@@ -131,9 +140,11 @@ flowchart TD
 ## Flow 5 — Widget: Active vs Idle
 
 ### Mục tiêu
+
 Widget là lớp “giám sát thụ động”, giúp người dùng thấy trạng thái mà không mở app.
 
 ### Mermaid diagram
+
 ```mermaid
 flowchart TD
   A[Home Screen Widget] --> B{Có Challenge ACTIVE?}
@@ -149,8 +160,7 @@ flowchart TD
   D --> J[CTA: Tạo Challenge mới]
 ```
 
-
-
 ### Điều hướng
+
 - ⬅️ Trước: [A1 - MVP-Features](A1-MVP-Features)
 - ⬆️ [Về đầu trang](#top)

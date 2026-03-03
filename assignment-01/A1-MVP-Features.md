@@ -1,6 +1,7 @@
 <a id="top"></a>
 
 # A1 — MVP Features
+
 > **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*  
 > Mục tiêu: phân tích và ưu tiên tính năng theo ma trận **Impact–Effort**, chọn tập tính năng tối thiểu để kiểm chứng giả thuyết giá trị cốt lõi.
 
@@ -30,6 +31,7 @@
 ## 3) Giải thích lựa chọn MVP (Explanation for MVP Release)
 
 ### 3.1 Vì sao MVP chỉ chọn F1, F2, F3, F4, F5?
+
 MVP (Minimum Viable Product) không phải sản phẩm hoàn thiện, mà là **tập tối thiểu** để kiểm chứng **giả thuyết giá trị cốt lõi (Core Value Hypothesis)**.
 
 **Giả thuyết của SnapOrSlap:**  
@@ -38,6 +40,7 @@ MVP (Minimum Viable Product) không phải sản phẩm hoàn thiện, mà là *
 Do đó, roadmap MVP được cấu trúc nghiêm ngặt theo Impact–Effort:
 
 ### 3.2 Tập trung vào “Strategical Wins” (F3, F4, F5)
+
 - Dù **High Effort**, đây là các cơ chế tạo **khác biệt không thể thiếu**:
   - **Widget real-time**: giám sát thụ động, tạo cảm giác “không trốn được”
   - **The Slap (P2P Push)**: can thiệp trực tiếp đúng thời điểm
@@ -45,10 +48,12 @@ Do đó, roadmap MVP được cấu trúc nghiêm ngặt theo Impact–Effort:
 - Nếu thiếu widget, SOS dễ trượt thành một ứng dụng nhắc nhở vô tri và không chứng minh được giá trị cốt lõi.
 
 ### 3.3 Khai thác “Easy Wins” (F1, F2)
+
 - **Peer-review (F1)**: thay AI bằng cơ chế nhóm tự giám sát → nhanh, rẻ, đủ hiệu quả ở giai đoạn MVP.
 - **Deep link (F2)**: tận dụng “dark social” (group chat) để kéo người dùng theo cụm → tăng trưởng tự nhiên và đúng hành vi của sinh viên.
 
 ### 3.4 Loại bỏ “No Win & Weak Wins” (F6–F8)
+
 - Các tính năng râu ria (skins/avatar) không giúp kiểm chứng giả thuyết.
 - Các tính năng “tự chế lại bánh xe” (chat, AI nhận diện) làm tăng effort, kéo dài thời gian phát hành.
 - Mục tiêu MVP là **time-to-market** và tránh “death march” (trễ deadline vì scope lan man).
@@ -56,6 +61,7 @@ Do đó, roadmap MVP được cấu trúc nghiêm ngặt theo Impact–Effort:
 ---
 
 ### Điều hướng
+
 - ⬅️ Trước: [A1 — Business Model](A1-Business-Model)
 - ➡️ Sau: [A1 — User Flows](A1-User-Flows)
 - ⬆️ [Về đầu trang](#top)

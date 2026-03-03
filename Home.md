@@ -5,6 +5,7 @@
 <img src="images/logo.png" alt="SnapOrSlap Logo" width="140"/>
 
 # 📸 SnapOrSlap (SOS) — Mobile Project Wiki
+
 **Snap to prove — Slap to move**
 
 *Tài liệu dự án cho repo mobile.*
@@ -27,7 +28,9 @@
   [[A1 Project Overview]]
 
 - Các phần còn lại của Assignment 1:  
+
   [[A1 Market Research]] • [[A1 Business Canvas]] • [[A1 MVP Features]] • [[A1 User Flows]]
+
 ---
 
 ## 2) Trạng thái dự án (Project Status)
@@ -45,6 +48,7 @@
 ## 3) Điều hướng tài liệu (Quick Navigation)
 
 ### Assignment 1 — Inception & Research
+
 | Mục | Link | Nội dung |
 |---:|---|---|
 | 1 | [[A1 Project Overview]] | Project name, slogan, purpose, goals, scope |
@@ -54,12 +58,14 @@
 | 5 | [[A1 User Flows]] | Mermaid flows theo SRS |
 
 ### Assignment 2 — System Design (Coming soon)
+
 - Architecture Diagram
 - Database Schema
 - Wireframes & UI
 - API Docs
 
 ### Assignment 3 — Development (Coming soon)
+
 - Testing Report
 - User Guide
 - Deployment Notes
@@ -71,7 +77,7 @@
 ## 4) Nhóm phát triển (Development Team)
 
 | STT | Họ và tên | MSSV | GitHub | Ghi chú |
-|---:|---|---:|---|---|
+| ---: | --- | ---: | --- | --- |
 | 1 | Nguyễn Lê Hoàng Phúc | 2212629 | [@Darius-UT](https://github.com/Darius-UT) | Leaders team (member duy nhất) |
 | 2 | Phan Lê Thiên | 2313221 | [@ido241117](https://github.com/ido241117) | Member |
 | 3 | Nguyễn Tấn Dũng | 2310561 | [@Tdung-silentguy](https://github.com/Tdung-silentguy) | Member |
@@ -83,7 +89,7 @@
 ## 5) Quy ước tài liệu (Documentation Structure)
 
 | Thư mục / File | Vai trò |
-|---|---|
+| --- | --- |
 | `Home.md` | Cổng điều hướng + trạng thái dự án (không mô tả sản phẩm chi tiết) |
 | `_Sidebar.md` | Thanh điều hướng wiki |
 | `assignment-01/` | Báo cáo Assignment 1 |

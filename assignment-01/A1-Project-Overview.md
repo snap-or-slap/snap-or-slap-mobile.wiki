@@ -1,21 +1,25 @@
 <a id="top"></a>
 
 # A1 — Project Overview (Tổng quan dự án)
+
 > **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*
 
 ---
 
 ## 1) Project name
+
 **SnapOrSlap (SOS)**
 
 ---
 
 ## 2) Project slogan
+
 **Snap to prove — Slap to move**
 
 ---
 
 ## 3) Purpose (Mục đích)
+
 SnapOrSlap là ứng dụng di động (iOS/Android) giúp người dùng **hình thành và duy trì thói quen theo nhóm (group habit)** thông qua:
 
 - **Photo verification:** mỗi nhiệm vụ trong mỗi step được xác nhận bằng **01 ảnh check-in** (bằng chứng rõ ràng, ít “nói suông”).
@@ -30,7 +34,7 @@ SnapOrSlap là ứng dụng di động (iOS/Android) giúp người dùng **hìn
 ## 4) Project goals (Mục tiêu dự án)
 
 | Mã mục tiêu | Mục tiêu | Ý nghĩa / Tiêu chí đạt (định hướng) |
-|---|---|---|
+| --- | --- | --- |
 | **G1** | Kiểm chứng “core value hypothesis” | Widget hiển thị trực quan + Slap từ bạn thân giúp giảm trì hoãn và tăng tỉ lệ hoàn thành task theo step |
 | **G2** | Tạo vòng lặp sản phẩm tối thiểu nhưng mạnh | Formation → Active → Check-in → Peer review (Reject) → Reset → Hearts → Victory/Game Over |
 | **G3** | Trải nghiệm check-in siêu nhanh | Giảm thao tác thừa: ưu tiên camera flow, upload 1 ảnh/step, trạng thái cập nhật rõ ràng |
@@ -41,6 +45,7 @@ SnapOrSlap là ứng dụng di động (iOS/Android) giúp người dùng **hìn
 ---
 
 ### Điều hướng
+
 - ➡️ Sau: [A1 — Market Research](A1-Market-Research)
 - 🏠 Về Home: [Home](../Home)
 - ⬆️ [Về đầu trang](#top)

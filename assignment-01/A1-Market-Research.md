@@ -1,12 +1,14 @@
 <a id="top"></a>
 
 # A1 — Market Research (Nghiên cứu thị trường)
+
 > **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*  
 > Mục tiêu: xác định khoảng trống thị trường và chiến lược định vị cho SnapOrSlap dựa trên phân tích đối thủ và hành vi người dùng.
 
 ---
 
 ## Mục lục
+
 1. [Tóm tắt nghiên cứu](#1-tóm-tắt-nghiên-cứu)  
 2. [Bối cảnh thị trường và phân khúc](#2-bối-cảnh-thị-trường-và-phân-khúc)  
 3. [Ma trận so sánh đối thủ](#3-ma-trận-so-sánh-đối-thủ)  
@@ -24,13 +26,19 @@ Bối cảnh sản phẩm số giai đoạn **2025–2026** cho thấy một chu
 Trong khi các nền tảng giải trí như TikTok/Instagram vẫn thống trị, các ứng dụng “tiện ích xã hội” đang phân hoá rõ: người dùng (đặc biệt Gen Z/Alpha) dần từ chối các feed “trình diễn”, hướng về **tính chân thực** và quan trọng hơn là **tính trách nhiệm chức năng**.
 
 **SnapOrSlap (SOS)** được đề xuất để lấp khoảng trống giữa:
+
 - **Công cụ tự cải thiện đơn độc** (ví dụ: Alarmy, các habit tracker cá nhân) [[11]](#ref-11)
+
 - **Widget xã hội thụ động** (ví dụ: Locket) [[9]](#ref-9)
 
 ### Điểm đổi mới cốt lõi của SnapOrSlap
+
 SnapOrSlap tổng hợp 3 “vectơ” thị trường quan trọng:
+
 1. **Widget-first:** tận dụng “bất động sản hiển thị” có giá trị nhất — màn hình chính.
+
 2. **Shared fate (Squad hearts):** “số phận chung” của cả nhóm, tạo áp lực trách nhiệm thật.
+
 3. **The Slap:** cơ chế can thiệp trực tiếp (push notification mang tính “cú hích”).
 
 **Kết luận chính:** thị trường habit tracker đã đông đúc, nhưng vẫn còn cơ hội “đại dương xanh” cho một nền tảng **game hoá hậu quả xã hội của thất bại**, thay vì chỉ thưởng cho thành công cá nhân.
@@ -40,6 +48,7 @@ SnapOrSlap tổng hợp 3 “vectơ” thị trường quan trọng:
 ## 2) Bối cảnh thị trường và phân khúc
 
 Hệ sinh thái mobile có thể phân tầng thành các nhóm sau:
+
 - **Widget xã hội** (social widgets)
 - **Tiện ích hạng nặng** (hardcore utilities)
 - **Công cụ toàn diện** (all-in-one utilities)
@@ -55,91 +64,111 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 > Bảng dưới đây tổng hợp **6 đối thủ tiêu biểu** và chỉ ra “điểm ma sát” dễ gây rời bỏ (churn).
 
 | Đối thủ | Nhóm sản phẩm | Giá trị cốt lõi | Cơ chế xã hội | Chiến lược giữ chân | Phàn nàn chính (nguyên nhân churn) | Hàm ý cho SOS |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **Locket Widget** [[9]](#ref-9) | Widget xã hội | Thân mật không ma sát: ảnh bạn bè hiển thị ngay màn hình chính | Nhóm nhỏ/1-1, riêng tư | Dopamine từ ảnh mới xuất hiện bất ngờ | “Vô nghĩa/nhàm chán”, widget thành “khung trống” khi bạn bè ít đăng | Widget phải là **bảng trạng thái** (đỏ/xanh), không chỉ là khung ảnh |
 | **HelloHabit** [[10]](#ref-10) | All-in-one utility | Theo dõi thói quen + timer + nhật ký + widget | Community kiểu feed (tuỳ chọn) | Tiện ích cá nhân, widget đa dạng | Xã hội thụ động, thiếu ràng buộc nhóm | SOS phải giữ DNA “trò chơi sinh tồn xã hội”, không phải tool cá nhân |
 | **Alarmy** [[11]](#ref-11) | Hardcore utility | Ép thức dậy bằng nhiệm vụ (đặc biệt nhiệm vụ chụp ảnh) | Không có (đơn độc) | Sợ thất bại đời thực → phụ thuộc tiện ích | Căng thẳng, lo âu, cô lập | “Đánh cắp” cơ chế proof, nhưng chuyển cảm xúc từ áp lực máy móc sang trách nhiệm với bạn bè |
 | **Habitica** [[12]](#ref-12) | RPG gamification | Biến việc đời thực thành RPG (XP, vật phẩm, boss) | Party/boss battle, shared fate | Chi phí chìm (đầu tư nhân vật) | Quá phức tạp, “game quản lý” thành việc vặt | Giữ shared fate nhưng **loại bỏ** quản trị RPG; hiển thị thiệt hại ngay widget |
 | **BeReal** [[13]](#ref-13) | Authentic social | Chân thực theo cửa sổ thời gian | Đồng thời: muốn xem phải đăng | FOMO + streak | Lặp lại, nội dung tầm thường, thiếu tiến triển có mục đích | SOS cần “mục đích” rõ: tiến độ + sống còn của nhóm |
-| **Squad / HabitShare / WinToday** [[14]](#ref-14)[[15]](#ref-15)[[16]](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **widget visibility** + **slap can thiệp** + **hearts rủi ro** |
+| **Squad / HabitShare / WinToday** [[14]][#ref-14]([15)][#ref-15]([16)](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **widget visibility** + **slap can thiệp** + **hearts rủi ro** |
 
 ### 3.1 Hình ảnh minh hoạ đối thủ (logo / giao diện)
 
 | Ứng dụng | Hình (logo/screenshot) | Nguồn |
-|---|---:|---|
-| Locket Widget | <img src="images/market-research/locket-ui.jpg" width="220" /> | [[9]](#ref-9) |
-| HelloHabit | <img src="images/market-research/hellohabit-ui.png" width="220" /> | [[10]](#ref-10) |
-| Alarmy | <img src="images/market-research/alarmy-ui.jpg" width="220" /> | [[11]](#ref-11) |
-| Habitica | <img src="images/market-research/habitica-ui.png" width="220" /> | [[12]](#ref-12) |
-| Squad | <img src="images/market-research/squad-ui.png" width="220" /> | [[14]](#ref-14) |
-| HabitShare | <img src="images/market-research/habitshare-ui.png" width="220" /> | [[15]](#ref-15) |
-| BeReal (logo) | <img src="images/market-research/bereal-logo.png" width="160" /> | [[17]](#ref-17) |
+| --- | ---: | --- |
+| Locket Widget | ![locket-ui](images/market-research/locket-ui.jpg) | [[9]](#ref-9) |
+| HelloHabit | ![hellohabit-ui](images/market-research/hellohabit-ui.png) | [[10]](#ref-10) |
+| Alarmy | ![alarmy-ui](images/market-research/alarmy-ui.jpg) | [[11]](#ref-11) |
+| Habitica | ![habitica-ui](images/market-research/habitica-ui.png) | [[12]](#ref-12) |
+| Squad | ![squad-ui](images/market-research/squad-ui.png) | [[14]](#ref-14) |
+| HabitShare | ![habitshare-ui](images/market-research/habitshare-ui.png) | [[15]](#ref-15) |
+| BeReal (logo) | ![bereal-logo](images/market-research/bereal-logo.png) | [[17]](#ref-17) |
 
 ---
 
 ## 4) Phân tích sâu theo nhóm đối thủ
 
 ### 4.1 Locket Widget — “Kiến trúc của sự thân mật số”
+
 **Điểm mạnh**
+
 - Tiêu thụ nội dung gần như không ma sát (không cần mở app).
 - Phù hợp thẩm mỹ “thô” và xu hướng rời bỏ sự hoàn hảo kiểu Instagram.
 
 **Điểm yếu: vấn đề “khung hình trống”**
+
 - Thiếu “prompt” (lý do/nhiệm vụ) khiến nội dung nhanh cạn.
 - Widget trở thành “không gian chết” khi bạn bè ngừng đăng.
 - Không có đồng bộ/hạn chót → tương tác rời rạc.
 
 **Hàm ý cho SOS**
+
 - Mượn “hạ tầng widget”, nhưng biến widget thành **bảng trạng thái sinh tử** (đỏ/xanh), dù có ảnh hay không vẫn có ý nghĩa hành động.
 
 ---
 
 ### 4.2 HelloHabit — “Tiện ích cá nhân + xã hội thụ động”
+
 **Điểm mạnh**
+
 - Hệ widget phong phú, đồng bộ tốt, tiện ích đa năng.
 
 **Điểm yếu**
+
 - Community chủ yếu là feed khoe thành tích (optional), thiếu ràng buộc qua lại.
 - Không có shared fate, không có rủi ro thật.
 
 **Hàm ý cho SOS**
+
 - SOS phải định vị là **trò chơi sinh tồn xã hội**. Widget không chỉ để xem tiến độ bản thân, mà để thấy “bạn mình đang nguy”.
 
 ---
 
 ### 4.3 Alarmy — “Thiết kế thù địch nhưng hiệu quả”
+
 **Điểm mạnh**
+
 - Nhiệm vụ buộc hành động (đặc biệt nhiệm vụ chụp ảnh) tạo xác minh mạnh.
 
 **Điểm yếu**
+
 - Cảm xúc tiêu cực: lo âu, hoảng loạn; người dùng “tự chiến” một mình.
 
 **Hàm ý cho SOS**
+
 - Dùng cơ chế proof (in-app camera), nhưng “động lực” đến từ **trách nhiệm xã hội** (cứu squad), không phải tránh tiếng ồn.
 
 ---
 
 ### 4.4 Habitica — “Shared fate mạnh nhưng quá tải”
+
 **Điểm mạnh**
+
 - Boss battle là shared fate cực tốt cho giữ chân.
 
 **Điểm yếu**
+
 - Quá phức tạp: quản lý chỉ số, vật phẩm, thú cưng… gây mệt.
 
 **Hàm ý cho SOS**
+
 - Shared fate nên được “nén” thành một chỉ số dễ hiểu: **Squad hearts** + hiển thị trực quan trên widget.
 
 ---
 
 ### 4.5 Squad / HabitShare / WinToday — “Đúng nhu cầu nhưng thiếu trải nghiệm”
+
 **Điểm mạnh**
+
 - Có khung thử thách (10–30 ngày), có check-in cùng nhóm.
-- Một số hướng tới “BeReal cho thói quen” → xác nhận nhu cầu proof-based.[[2]](#ref-2)[[3]](#ref-3)
+- Một số hướng tới “BeReal cho thói quen” → xác nhận nhu cầu proof-based.[[2]][#ref-2]([3)](#ref-3)
 
 **Điểm yếu**
+
 - UI giống bảng tính; thiếu hiển thị thụ động kiểu widget; thiếu can thiệp quyết liệt.
 
 **Hàm ý cho SOS**
+
 - Khác biệt bằng: **không thể trốn tránh** (widget), **có vũ khí can thiệp** (slap), và **có rủi ro nhóm** (hearts).
 
 ---
@@ -147,11 +176,14 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 ## 5) Khoảng trống & cơ hội “đại dương xanh”
 
 ### 5.1 “Widget của sự cô đơn” → trạng thái xã hội có mục đích
+
 **Khoảng trống:**  
+
 - Locket: hiển thị bạn bè tuyệt vời nhưng về lâu dài vô nghĩa.  
 - HelloHabit: widget hữu ích nhưng chỉ cá nhân, thiếu rủi ro tương tác.
 
 **Cơ hội cho SOS (widget-first + proof-based):**
+
 - Widget trở thành **bảng trạng thái** của cả squad:
   - **Xanh:** an toàn (done)
   - **Đỏ:** nguy hiểm/xấu hổ (pending → sắp mất heart)
@@ -159,21 +191,27 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 ---
 
 ### 5.2 “Alarmy” → kỷ luật không còn cô độc
+
 **Khoảng trống:**  
+
 - Alarmy hiệu quả nhưng tạo cô lập và cảm xúc tiêu cực.
 
 **Cơ hội cho SOS (close circle + the slap):**
+
 - “Slap” từ bạn thân biến áp lực thành **can thiệp hài hước** và có ý nghĩa xã hội.
 - Close circle (giới hạn bạn bè ~30) giúp giảm độc hại và giữ thân mật.
 
 ---
 
 ### 5.3 “Trách nhiệm giả lập” → shared fate tối giản nhưng sắc
+
 **Khoảng trống:**  
+
 - Habitica: shared fate mạnh nhưng RPG quá mệt.  
 - Community kiểu feed (HelloHabit) quá hời hợt.
 
 **Cơ hội cho SOS (team pressure / squad hearts):**
+
 - Bỏ hết RPG, giữ “sống còn”: một người fail → cả team mất heart, hiển thị ngay trên widget.
 
 ---
@@ -181,10 +219,12 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 ## 6) Khuyến nghị chiến lược cho SnapOrSlap
 
 ### 6.1 Định vị sản phẩm
+
 Không định vị SOS là “habit tracker”.  
 Định vị SOS là **trò chơi sinh tồn xã hội cấp bách** (*urgent social survival game*).
 
 ### 6.2 “Flywheel” độc bản (khó sao chép)
+
 1. **Widget-first:** nhắc liên tục, giảm “quên mở app”.  
 2. **Squad hearts (shared fate):** giữ chân lõi.  
 3. **Proof-based:** tăng tính toàn vẹn và niềm tin.  
@@ -192,6 +232,7 @@ Không định vị SOS là “habit tracker”.
 5. **The slap:** quyền lực can thiệp — killer feature.
 
 ### 6.3 Ưu tiên MVP (định hướng triển khai)
+
 | Ưu tiên | Hạng mục | Lý do |
 |---|---|---|
 | P0 | The slap (push can thiệp mạnh, nếu user cho phép) | Tạo khác biệt và “rủi ro xã hội” rõ ràng |
@@ -203,62 +244,63 @@ Không định vị SOS là “habit tracker”.
 
 ## 7) Nguồn tham khảo
 
-
 1. <a id="ref-1"></a> “Sharing, Not Showing Off”: How BeReal Approaches Authentic Self-Presentation on Social Media Through Its Design — ResearchGate (truy cập 18/02/2026).  
-   https://www.researchgate.net/publication/382915002_Sharing_Not_Showing_Off_How_BeReal_Approaches_Authentic_Self-Presentation_on_Social_Media_Through_Its_Design
+   <https://www.researchgate.net/publication/382915002_Sharing_Not_Showing_Off_How_BeReal_Approaches_Authentic_Self-Presentation_on_Social_Media_Through_Its_Design>
 
 2. <a id="ref-2"></a> Reddit: “I built the ‘BeReal’ for habit tracking...” (truy cập 18/02/2026).  
-   https://www.reddit.com/r/SideProject/comments/1lkf15u/i_built_the_bereal_for_habit_tracking_my_problem/
+   <https://www.reddit.com/r/SideProject/comments/1lkf15u/i_built_the_bereal_for_habit_tracking_my_problem/>
 
 3. <a id="ref-3"></a> Reddit: “I built a Social Habit Tracking App that combines BeReal and daily goals...” (truy cập 18/02/2026).  
-   https://www.reddit.com/r/ProductivityApps/comments/1ki6u15/i_built_a_social_habit_tracking_app_that_combines/
+   <https://www.reddit.com/r/ProductivityApps/comments/1ki6u15/i_built_a_social_habit_tracking_app_that_combines/>
 
 4. <a id="ref-4"></a> Google Play: “67: Yap & Yeet with Friends” (truy cập 18/02/2026).  
-   https://play.google.com/store/apps/details?hl=en_US&id=com.xvr.a67
+   <https://play.google.com/store/apps/details?hl=en_US&id=com.xvr.a67>
 
 5. <a id="ref-5"></a> App Store: “MagicCall - Voice Changer App” (truy cập 18/02/2026).  
-   https://apps.apple.com/us/app/magiccall-voice-changer-app/id1324524338
+   <https://apps.apple.com/us/app/magiccall-voice-changer-app/id1324524338>
 
 6. <a id="ref-6"></a> HabitShare official website (truy cập 18/02/2026).  
-   https://habitshareapp.com/
+   <https://habitshareapp.com/>
 
 7. <a id="ref-7"></a> Google Play: “MagicCall – Voice Changer App” (truy cập 18/02/2026).  
-   https://play.google.com/store/apps/details?hl=en&id=com.bng.magiccall
+   <https://play.google.com/store/apps/details?hl=en&id=com.bng.magiccall>
 
 8. <a id="ref-8"></a> HelloHabit official site (truy cập 18/02/2026).  
-   https://app.hellohabit.com/
+   <https://app.hellohabit.com/>
 
 ### Nguồn app pages (dùng để đối chiếu & lấy hình minh hoạ)
-9. <a id="ref-9"></a> Locket Widget — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=com.locket.Locket
 
-10. <a id="ref-10"></a> HelloHabit — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=com.studio.hellohabit
+1. <a id="ref-9"></a> Locket Widget — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=com.locket.Locket>
 
-11. <a id="ref-11"></a> Alarmy — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=droom.sleepIfUCan
+2. <a id="ref-10"></a> HelloHabit — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=com.studio.hellohabit>
 
-12. <a id="ref-12"></a> Habitica — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=com.habitrpg.android.habitica
+3. <a id="ref-11"></a> Alarmy — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=droom.sleepIfUCan>
 
-13. <a id="ref-13"></a> BeReal — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=com.bereal.ft
+4. <a id="ref-12"></a> Habitica — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=com.habitrpg.android.habitica>
 
-14. <a id="ref-14"></a> Squad — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=co.joinsquad.app
+5. <a id="ref-13"></a> BeReal — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=com.bereal.ft>
 
-15. <a id="ref-15"></a> HabitShare — Google Play listing.  
-   https://play.google.com/store/apps/details?hl=en&id=com.habitshareapp
+6. <a id="ref-14"></a> Squad — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=co.joinsquad.app>
 
-16. <a id="ref-16"></a> WinToday — official site.  
-   https://wintoday.app/
+7. <a id="ref-15"></a> HabitShare — Google Play listing.  
+   <https://play.google.com/store/apps/details?hl=en&id=com.habitshareapp>
 
-17. <a id="ref-17"></a> BeReal logo — Wikimedia Commons.  
-   https://commons.wikimedia.org/wiki/File:BeReal._Logo.svg
+8. <a id="ref-16"></a> WinToday — official site.  
+   <https://wintoday.app/>
+
+9. <a id="ref-17"></a> BeReal logo — Wikimedia Commons.  
+   <https://commons.wikimedia.org/wiki/File:BeReal._Logo.svg>
 
 ---
 
 ### Điều hướng
+
 - ⬅️ Trước: [A1 — Project Overview](A1-Project-Overview)
 - ➡️ Sau: [A1 — Business Model](A1-Business-Model)
 - 🏠 Về Home: [Home](../Home)
