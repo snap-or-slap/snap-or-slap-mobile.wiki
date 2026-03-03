@@ -21,7 +21,7 @@
 | **8. Chỉ số (Metrics)** | Proofs > 100; 3–5 squad hoạt động > 7 ngày; Slap > 150; widget refresh > 500; critical bugs < 3; feedback chất lượng > 10. |
 | **9. Doanh thu (Revenue)** | Hybrid: **IAP** (tim hồi sinh, âm thanh slap) + **Freemium/Subscription PRO** (mở rộng quy mô nhóm, tính năng nâng cao). |
 
-![Bảng Business Canvas cho dự án Snap Or Slap](/images/business-canvas/business-canvas-table.png)
+![Bảng Business Canvas cho dự án Snap Or Slap](images/business-canvas/business-canvas-table.png)
 
 ---
 

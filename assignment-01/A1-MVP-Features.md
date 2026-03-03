@@ -9,7 +9,7 @@
 
 ## 1) Impact–Effort Matrix (hình minh hoạ)
 
-![Impact–Effort Matrix](/images\mvp-features\Effort-Impact-Metrics.png)
+![Impact–Effort Matrix](images/mvp-features/Effort-Impact-Metrics.png)
 
 ---
 
