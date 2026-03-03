@@ -67,13 +67,13 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 | Ứng dụng | Hình (logo/screenshot) | Nguồn |
 |---|---:|---|
-| Locket Widget | <img src="../images/market-research/locket-ui.jpg" width="220" /> | [[9]](#ref-9) |
-| HelloHabit | <img src="../images/market-research/hellohabit-ui.png" width="220" /> | [[10]](#ref-10) |
-| Alarmy | <img src="../images/market-research/alarmy-ui.jpg" width="220" /> | [[11]](#ref-11) |
-| Habitica | <img src="../images/market-research/habitica-ui.png" width="220" /> | [[12]](#ref-12) |
-| Squad | <img src="../images/market-research/squad-ui.png" width="220" /> | [[14]](#ref-14) |
-| HabitShare | <img src="../images/market-research/habitshare-ui.png" width="220" /> | [[15]](#ref-15) |
-| BeReal (logo) | <img src="../images/market-research/bereal-logo.png" width="160" /> | [[17]](#ref-17) |
+| Locket Widget | <img src="images/market-research/locket-ui.jpg" width="220" /> | [[9]](#ref-9) |
+| HelloHabit | <img src="images/market-research/hellohabit-ui.png" width="220" /> | [[10]](#ref-10) |
+| Alarmy | <img src="images/market-research/alarmy-ui.jpg" width="220" /> | [[11]](#ref-11) |
+| Habitica | <img src="images/market-research/habitica-ui.png" width="220" /> | [[12]](#ref-12) |
+| Squad | <img src="images/market-research/squad-ui.png" width="220" /> | [[14]](#ref-14) |
+| HabitShare | <img src="images/market-research/habitshare-ui.png" width="220" /> | [[15]](#ref-15) |
+| BeReal (logo) | <img src="images/market-research/bereal-logo.png" width="160" /> | [[17]](#ref-17) |
 
 ---
 
