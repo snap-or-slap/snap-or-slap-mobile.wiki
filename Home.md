@@ -24,14 +24,10 @@
 ## 1) Bắt đầu từ đâu?
 
 - **A1 — Project Overview**:  
-  [assignment-01/A1-Project-Overview](assignment-01/A1-Project-Overview)
+  [[A1 Project Overview]]
 
 - Các phần còn lại của Assignment 1:  
-  [Market Research](assignment-01/A1-Market-Research) •
-  [Business Model](assignment-01/A1-Business-Model) •
-  [MVP Features](assignment-01/A1-MVP-Features) •
-  [User Flows](assignment-01/A1-User-Flows)
-
+  [[A1 Market Research]] • [[A1 Business Canvas]] • [[A1 MVP Features]] • [[A1 User Flows]]
 ---
 
 ## 2) Trạng thái dự án (Project Status)
@@ -51,11 +47,11 @@
 ### Assignment 1 — Inception & Research
 | Mục | Link | Nội dung |
 |---:|---|---|
-| 1 | [A1 — Project Overview](assignment-01/A1-Project-Overview) | Project name, slogan, purpose, goals, scope |
-| 2 | [A1 — Market Research](assignment-01/A1-Market-Research) | Đối thủ, bảng so sánh, insights & gaps |
-| 3 | [A1 — Business Model](assignment-01/A1-Business-Model) | Business model canvas + chiến lược |
-| 4 | [A1 — MVP Features](assignment-01/A1-MVP-Features) | Impact–Effort, ưu tiên MVP |
-| 5 | [A1 — User Flows](assignment-01/A1-User-Flows) | Mermaid flows theo SRS |
+| 1 | [[A1 Project Overview]] | Project name, slogan, purpose, goals, scope |
+| 2 | [[A1 Market Research]] | Đối thủ, bảng so sánh, insights & gaps |
+| 3 | [[A1 Business Canvas]] | Business model canvas + chiến lược |
+| 4 | [[A1 MVP Features]] | Impact–Effort, ưu tiên MVP |
+| 5 | [[A1 User Flows]] | Mermaid flows theo SRS |
 
 ### Assignment 2 — System Design (Coming soon)
 - Architecture Diagram
