@@ -10,7 +10,7 @@
 ### Assignment 1 — Inception
 - [1. Project Overview](assignment-01/A1-Project-Overview)
 - [2. Market Research](assignment-01/A1-Market-Research)
-- [3. Business Model](assignment-01/A1-Business-Model)
+- [3. Business Model](assignment-01/A1-Business-Canvas)
 - [4. MVP Features](assignment-01/A1-MVP-Features)
 - [5. User Flows](assignment-01/A1-User-Flows)
 
