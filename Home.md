@@ -70,6 +70,8 @@
 
 ---
 
+<a id="team"></a>
+
 ## 4) Nhóm phát triển (Development Team)
 
 | STT | Họ và tên | MSSV | GitHub | Ghi chú |
