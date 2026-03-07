@@ -39,7 +39,7 @@
 
 | Milestone | Trạng thái | Hạn chót |
 |---|---|---|
-| **Assignment 1 — Inception** | 🟢 **Ready for Review** | *(dd/mm/yyyy)* |
+| **Assignment 1 — Inception** | 🟢 **Ready for Review** | *(07/03/2026)* |
 | **Assignment 2 — Design** | 🟡 *In Progress* | *(dd/mm/yyyy)* |
 | **Assignment 3 — Development** | ⚪ *Pending* | *(dd/mm/yyyy)* |
 
