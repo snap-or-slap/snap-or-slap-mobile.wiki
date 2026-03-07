@@ -70,7 +70,7 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 | **Alarmy** [[11]](#ref-11) | Hardcore utility | Ép thức dậy bằng nhiệm vụ (đặc biệt nhiệm vụ chụp ảnh) | Không có (đơn độc) | Sợ thất bại đời thực → phụ thuộc tiện ích | Căng thẳng, lo âu, cô lập | “Đánh cắp” cơ chế proof, nhưng chuyển cảm xúc từ áp lực máy móc sang trách nhiệm với bạn bè |
 | **Habitica** [[12]](#ref-12) | RPG gamification | Biến việc đời thực thành RPG (XP, vật phẩm, boss) | Party/boss battle, shared fate | Chi phí chìm (đầu tư nhân vật) | Quá phức tạp, “game quản lý” thành việc vặt | Giữ shared fate nhưng **loại bỏ** quản trị RPG; hiển thị thiệt hại ngay widget |
 | **BeReal** [[13]](#ref-13) | Authentic social | Chân thực theo cửa sổ thời gian | Đồng thời: muốn xem phải đăng | FOMO + streak | Lặp lại, nội dung tầm thường, thiếu tiến triển có mục đích | SOS cần “mục đích” rõ: tiến độ + sống còn của nhóm |
-| **Squad / HabitShare / WinToday** [[14]][#ref-14]([15)][#ref-15]([16)](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **widget visibility** + **slap can thiệp** + **hearts rủi ro** |
+| **Squad / HabitShare / WinToday** [[14]](#ref-14) [[15]](#ref-15) [[16]](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **widget visibility** + **slap can thiệp** + **hearts rủi ro** |
 
 ### 3.1 Hình ảnh minh hoạ đối thủ (logo / giao diện)
 
@@ -244,6 +244,8 @@ Không định vị SOS là “habit tracker”.
 
 ## 7) Nguồn tham khảo
 
+### Nguồn nội dung chính
+
 1. <a id="ref-1"></a> “Sharing, Not Showing Off”: How BeReal Approaches Authentic Self-Presentation on Social Media Through Its Design — ResearchGate (truy cập 18/02/2026).  
    <https://www.researchgate.net/publication/382915002_Sharing_Not_Showing_Off_How_BeReal_Approaches_Authentic_Self-Presentation_on_Social_Media_Through_Its_Design>
 
@@ -270,31 +272,31 @@ Không định vị SOS là “habit tracker”.
 
 ### Nguồn app pages (dùng để đối chiếu & lấy hình minh hoạ)
 
-1. <a id="ref-9"></a> Locket Widget — Google Play listing.  
+9. <a id="ref-9"></a> Locket Widget — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.locket.Locket>
 
-2. <a id="ref-10"></a> HelloHabit — Google Play listing.  
+10. <a id="ref-10"></a> HelloHabit — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.studio.hellohabit>
 
-3. <a id="ref-11"></a> Alarmy — Google Play listing.  
+11. <a id="ref-11"></a> Alarmy — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=droom.sleepIfUCan>
 
-4. <a id="ref-12"></a> Habitica — Google Play listing.  
+12. <a id="ref-12"></a> Habitica — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.habitrpg.android.habitica>
 
-5. <a id="ref-13"></a> BeReal — Google Play listing.  
+13. <a id="ref-13"></a> BeReal — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.bereal.ft>
 
-6. <a id="ref-14"></a> Squad — Google Play listing.  
+14. <a id="ref-14"></a> Squad — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=co.joinsquad.app>
 
-7. <a id="ref-15"></a> HabitShare — Google Play listing.  
+15. <a id="ref-15"></a> HabitShare — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.habitshareapp>
 
-8. <a id="ref-16"></a> WinToday — official site.  
+16. <a id="ref-16"></a> WinToday — official site.  
    <https://wintoday.app/>
 
-9. <a id="ref-17"></a> BeReal logo — Wikimedia Commons.  
+17. <a id="ref-17"></a> BeReal logo — Wikimedia Commons.  
    <https://commons.wikimedia.org/wiki/File:BeReal._Logo.svg>
 
 ---
