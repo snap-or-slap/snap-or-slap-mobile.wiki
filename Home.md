@@ -35,8 +35,6 @@
 
 ## 2) Trạng thái dự án (Project Status)
 
-> Điền “Hạn chót” theo deadline thật của môn.
-
 | Milestone | Trạng thái | Hạn chót |
 |---|---|---|
 | **Assignment 1 — Inception** | 🟢 **Ready for Review** | *(07/03/2026)* |
