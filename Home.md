@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="images/logo.png" alt="SnapOrSlap Logo" width="140"/>
+<img src="images/brandings/snap-or-slap-logo.svg" alt="SnapOrSlap Logo" width="140"/>
 
 # 📸 SnapOrSlap (SOS) — Mobile Project Wiki
 
