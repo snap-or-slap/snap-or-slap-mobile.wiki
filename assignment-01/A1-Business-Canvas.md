@@ -265,7 +265,7 @@ Nói cách khác, **kỷ luật cá nhân là mục tiêu**, còn **trách nhi�
 
 ### Hình minh họa khung tuyên bố giá trị
 
-![Khung tuyên bố giá trị của SnapOrSlap](../images/business-canvas/value-proposition-canvas-sos.png)
+![Khung tuyên bố giá trị của SnapOrSlap](images/business-canvas/value-proposition-canvas-sos.png)
 
 ---
 
