@@ -34,4 +34,4 @@
 
 ### Resources
 - [🎨 Figma Design](https://www.figma.com/design/m0U0raXlIDOen0NE9AZZvS/Mobile-Assignment?node-id=18-2&t=d5wV2McnSlRTfyMf-1)
-- [📌 Project Board](link-project-board)
+- [📌 Project Board](https://github.com/orgs/snap-or-slap/projects/1)
