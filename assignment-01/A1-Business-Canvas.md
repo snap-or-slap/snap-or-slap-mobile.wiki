@@ -17,7 +17,7 @@
 | **4. Giải pháp (Solutions)** | (1) **Shared-state engine + P2P Slap**: Squad Hearts + nhắc nhở trực tiếp. (2) **State-driven widget**: widget đổi màu xanh/đỏ theo trạng thái nhóm. (3) **Peer-review**: duyệt chéo ảnh, tự giám sát nhau. |
 | **5. Lợi thế (Advantages)** | Định vị độc nhất: **áp lực thực thi cao + tương tác xã hội cao**. Moat: **micro-closed network effect** (khó kéo cả nhóm rời đi) + **độc quyền “slot” widget** trên màn hình chính. |
 | **6. Chi phí (Costs)** | Build: nhân sự core + phí Apple/Google. Run: real-time DB, cloud storage/CDN, OTP SMS, push. Grow: campus ambassadors + sản xuất nội dung meme/viral. Có điểm tiết kiệm nhờ peer-review (không cần AI/ML). |
-| **7. Giá trị (Value)** | (1) Áp lực xã hội 100%: thất bại cá nhân thành “lỗi tập thể”. (2) Giám sát không chạm: nhìn trạng thái nhóm ngay home-screen. (3) Tối giản cực đoan: check-in ảnh dưới ~3 giây. |
+| **7. Giá trị (Value)** | (1) Giúp người dùng duy trì kỷ luật cá nhân lâu hơn. (2) Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán. (3) Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn. |
 | **8. Chỉ số (Metrics)** | Proofs > 100; 3–5 squad hoạt động > 7 ngày; Slap > 150; widget refresh > 500; critical bugs < 3; feedback chất lượng > 10. |
 | **9. Doanh thu (Revenue)** | Hybrid: **IAP** (tim hồi sinh, âm thanh slap) + **Freemium/Subscription PRO** (mở rộng quy mô nhóm, tính năng nâng cao). |
 
@@ -139,14 +139,133 @@ Hai trục thị trường:
 
 ### High-level concept
 
-**“Locket Widget phiên bản kỷ luật thép.”**  
-Hoặc: **“Trò chơi sinh tồn trên màn hình chính dành cho thói quen nhóm.”**
+**“A survival-style habit-building app that helps users build personal discipline through visible group accountability.”**
+
+
+### Tuyên bố giá trị tổng quát
+
+SnapOrSlap là ứng dụng giúp người trẻ xây dựng kỷ luật cá nhân và duy trì thói quen lâu hơn bằng cách biến việc rèn luyện hằng ngày thành một thử thách nhóm có trách nhiệm rõ ràng, ít ma sát thao tác và luôn hiện diện trên màn hình chính.
 
 ### 3 giá trị cốt lõi
 
-1) **Áp lực xã hội 100%:** thất bại cá nhân trở thành hậu quả nhóm.  
-2) **Giám sát không chạm:** nhìn trạng thái squad ngay trên widget (không cần mở app).  
-3) **Tối giản cực đoan:** check-in ảnh nhanh, giảm ma sát thao tác.
+#### 1. Giúp người dùng duy trì kỷ luật cá nhân lâu hơn
+SnapOrSlap giúp người dùng bớt tự thỏa hiệp với bản thân và duy trì được thói quen trong thời gian dài hơn so với khi rèn luyện một mình.
+
+#### 2. Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán
+SnapOrSlap biến quá trình rèn luyện thành một trải nghiệm có tính hiện diện xã hội, giúp người dùng có thêm động lực, nhịp điệu và cảm giác đồng hành trong hành trình cải thiện bản thân.
+
+#### 3. Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn
+SnapOrSlap giảm ma sát thao tác trong quá trình duy trì thói quen, nhưng vẫn giữ được tính cam kết và độ tin cậy thông qua cơ chế minh chứng bằng ảnh, theo dõi trạng thái rõ ràng và kiểm tra chéo giữa các thành viên.
+
+> ### Phân biệt giữa Value Proposition và Features
+> 
+> Value Proposition là **giá trị mà khách hàng thực sự nhận được**.  
+> Features là **cơ chế hoặc thành phần của sản phẩm dùng để tạo ra các giá trị đó**.
+> 
+> Nói cách khác:
+> 
+> - **Value** trả lời: *Người dùng được lợi gì?*
+> - **Feature** trả lời: *Sản phẩm làm điều đó bằng cách nào?*
+
+### Bảng ánh xạ giữa giá trị và tính năng
+
+| Value Proposition | Ý nghĩa đối với người dùng | Supporting Features |
+|---|---|---|
+| Giúp người dùng duy trì kỷ luật cá nhân lâu hơn | Người dùng bớt tự thỏa hiệp, có thêm ràng buộc đủ mạnh để duy trì thói quen | Shared Hearts, Game Over logic, Group Challenge, Step-based progression |
+| Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán | Người dùng cảm thấy mình không cố gắng một mình, có thêm động lực và nhịp sống cho challenge | Squad-based challenge, Slap reminders, Peer visibility, Shared progress |
+| Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn | Người dùng check-in nhanh, nhìn tiến độ rõ, nhưng vẫn có cơ chế giữ tính xác thực | In-app Camera, One-photo Proof, Peer Review / Reject, Home Screen Widget |
+
+### Khung tuyên bố giá trị (Value Proposition Canvas)
+
+Khung tuyên bố giá trị của SnapOrSlap được xây dựng dựa trên hai phần: **Hồ sơ khách hàng** và **Bản đồ giá trị**.
+
+---
+
+### 8.1. Hồ sơ khách hàng
+
+#### Công việc khách hàng cần làm
+
+##### Công việc chức năng
+- Hình thành và duy trì kỷ luật cá nhân
+- Giữ được một thói quen trong thời gian dài
+- Không bỏ quên việc cần làm mỗi ngày
+- Check-in hằng ngày nhanh, không phiền
+- Theo dõi xem bản thân đã hoàn thành hay chưa
+
+##### Công việc xã hội
+- Có một môi trường mà người khác cũng đang cùng cố gắng
+- Có trách nhiệm hơn vì biết hành động của mình ảnh hưởng đến người khác
+- Không trở thành người kéo chậm tập thể
+- Duy trì cam kết với bạn bè hoặc những người cùng mục tiêu
+
+##### Công việc cá nhân / tình cảm
+- Có thêm động lực khi rèn luyện bản thân
+- Bớt cảm giác cô đơn khi xây dựng thói quen
+- Bớt nhàm chán khi lặp lại hành động mỗi ngày
+- Cảm thấy mình đang tiến bộ và trở thành phiên bản tốt hơn
+- Cảm thấy việc cố gắng mỗi ngày có ý nghĩa rõ ràng hơn
+
+#### Nỗi đau
+- Thường mất động lực sau vài ngày hoặc vài tuần
+- Dễ tự thỏa hiệp với bản thân khi không có ai chứng kiến
+- Việc rèn luyện một mình dễ tạo cảm giác cô đơn
+- Những hành động lặp lại hằng ngày nhanh chóng trở nên nhàm chán
+- Dễ quên hoặc trì hoãn việc cần làm
+- Nhiều công cụ habit tracker quá phức tạp, khiến người dùng phải “quản lý công cụ” thay vì hành động thật
+- Check-in truyền thống quá nhẹ, quá hình thức, không tạo cảm giác cam kết
+
+#### Lợi ích
+- Có trách nhiệm hơn với chính bản thân
+- Duy trì thói quen lâu hơn
+- Có động lực hơn mỗi ngày
+- Cảm thấy việc rèn luyện bớt cô đơn
+- Cảm thấy thử thách có ý nghĩa và có nhịp sống
+- Ít phải tốn công quản lý app, tập trung vào hành động thật
+- Trở thành phiên bản tốt hơn của bản thân
+- Có thêm cảm giác cam kết vì mình không cố gắng một mình
+
+---
+
+### 8.2. Bản đồ giá trị
+
+#### Sản phẩm
+- Group habit challenge
+- Photo-based check-in
+- Peer Review / Reject
+- Slap reminder
+- Shared Hearts
+- Home Screen Widget
+- Challenge history / Rematch
+
+#### Giải pháp giảm nỗi đau
+- **Shared Hearts** giúp giảm xu hướng tự thỏa hiệp vì thất bại cá nhân giờ có hậu quả rõ ràng
+- **Group challenge** giúp giảm cảm giác rèn luyện một mình
+- **Slap** giúp giảm tình trạng trì hoãn hoặc quên nhiệm vụ
+- **Widget** giúp giảm việc quên trạng thái challenge và giảm ma sát khi theo dõi
+- **One-photo proof** giúp giảm sự phức tạp trong thao tác check-in
+- **Peer Review / Reject** giúp giảm tính hình thức của việc check-in
+
+#### Giải pháp tạo lợi ích
+- **Group accountability** giúp người dùng có trách nhiệm hơn với bản thân
+- **Shared Hearts** tạo động lực duy trì vì mỗi bước tiến có ý nghĩa với cả nhóm
+- **Widget visibility** tạo cảm giác challenge luôn hiện diện
+- **One-photo proof** giúp việc duy trì thói quen trở nên nhẹ hơn và dễ lặp lại hơn
+- **Peer visibility** giúp người dùng cảm thấy mình đang cố gắng cùng người khác, không đơn độc
+- **Step-based challenge structure** giúp người dùng cảm nhận tiến trình rõ ràng và dễ gắn bó hơn
+
+---
+
+### 8.3. Kết luận của tuyên bố giá trị
+
+Về bản chất, khách hàng không tìm kiếm một “app cho tương tác nhóm” như đích đến cuối cùng.  
+Điều họ thực sự tìm kiếm là một cách để xây dựng kỷ luật cá nhân, duy trì thói quen và trở thành phiên bản tốt hơn của bản thân.
+
+SnapOrSlap lựa chọn **cơ chế tập thể** như một phương tiện để hiện thực hóa mục tiêu đó.  
+Nói cách khác, **kỷ luật cá nhân là mục tiêu**, còn **trách nhiệm tập thể là giải pháp chiến lược mà sản phẩm sử dụng**.
+
+### Hình minh họa khung tuyên bố giá trị
+
+![Khung tuyên bố giá trị của SnapOrSlap](../images/business-canvas/value-proposition-canvas-sos.png)
 
 ---
 
