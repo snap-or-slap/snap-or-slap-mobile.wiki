@@ -13,10 +13,10 @@
 | --- | --- |
 | **1. Vấn đề (Problems)** | (1) Tự rèn luyện dễ bỏ cuộc vì không có hậu quả xã hội. (3) Habit tracker hiện tại rườm rà, tốn công quản lý. |
 | **2. Khách hàng/người dùng (Customers/Users)** | Thị trường mục tiêu: **Sinh viên đại học (19–22)** tại thành phố lớn. Đặc trưng: thích tương tác “cà khịa”, sợ trễ deadline nhưng hay trì hoãn; phù hợp với văn hoá nhóm. |
-| **3. Kênh phân phối (Channels)** | Viral: TikTok/Reels (tình huống “Slap” hài hước). Direct: mời qua group chat Zalo/Messenger/Discord (viral loop). Retention: widget hiện diện 24/7 trên màn hình chính. |
+| **3. Kênh phân phối (Channels)** | Viral: TikTok/Reels (tình huống “Slap” hài hước). Direct: mời qua group chat Zalo/Messenger/Discord (viral loop). Retention: Challenge Hub, Notifications và History giúp người dùng quay lại theo nhịp nhóm. |
 | **4. Giải pháp (Solutions)** | **Shared-state engine + P2P Slap**: Squad Hearts + nhắc nhở trực tiếp |
-| **5. Lợi thế (Advantages)** | Định vị độc nhất: **áp lực thực thi cao + tương tác xã hội cao**. Moat: **micro-closed network effect** (khó kéo cả nhóm rời đi) + **độc quyền “slot” widget** trên màn hình chính. |
-| **6. Chi phí (Costs)** | Build: nhân sự core + phí Apple/Google. Run: real-time DB, cloud storage/CDN, OTP SMS, push. Grow: campus ambassadors + sản xuất nội dung meme/viral. Có điểm tiết kiệm nhờ peer-review (không cần AI/ML). |
+| **5. Lợi thế (Advantages)** | Định vị độc nhất: **áp lực thực thi cao + tương tác xã hội cao**. Moat: **micro-closed network effect** (khó kéo cả nhóm rời đi) + dữ liệu progress/proof gắn với squad. |
+| **6. Chi phí (Costs)** | Build: nhân sự core + phí Apple/Google. Run: backend API, PostgreSQL, cloud storage/CDN, notification. Grow: campus ambassadors + sản xuất nội dung meme/viral. Có điểm tiết kiệm nhờ không dùng AI/ML kiểm duyệt ảnh. |
 | **7. Giá trị (Value)** | (1) Giúp người dùng duy trì kỷ luật cá nhân lâu hơn. (2) Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán. (3) Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn. |
 | **8. Chỉ số (Metrics)** | Proofs > 100; 3–5 squad hoạt động > 7 ngày; Slap > 150; critical bugs < 3; feedback chất lượng > 10. |
 | **9. Doanh thu (Revenue)** | Hybrid: **IAP** (tim hồi sinh, âm thanh slap) + **Freemium/Subscription PRO** (mở rộng quy mô nhóm, tính năng nâng cao). |
@@ -30,7 +30,7 @@
 ### Top 3 pain points
 
 1) **Thiếu trách nhiệm giải trình**: tự rèn luyện dễ thoả hiệp vì thất bại không gây hậu quả xã hội.  
-2) **Tương tác thụ động nhanh chán**: widget/mạng xã hội ảnh lặp lại, thiếu mục đích, dễ thành “không gian chết”.  
+2) **Tương tác xã hội nhanh chán nếu thiếu mục đích**: nhiều app xã hội chỉ tạo nội dung lặp lại, thiếu ràng buộc hành động.  
 3) **Công cụ quá phức tạp**: nhiều app game hoá/habit tracker khiến người dùng “quản lý công cụ” hơn là làm thật.
 
 ### Giải pháp thay thế hiện có (để đối chiếu)
@@ -82,12 +82,12 @@
 | Pain point | Giải pháp | Tác động chính |
 | --- | --- | --- |
 | Cô độc, dễ bỏ cuộc | **Shared-state engine (Squad Hearts) + P2P Slap** | Tạo áp lực xã hội “đúng lúc” và có hậu quả nhóm |
-| App rườm rà, mệt quản lý | **Peer-review phi tập trung (Reject)** | Chống gian lận và giữ tính nhẹ mà không cần AI phức tạp |
+| App rườm rà, mệt quản lý | **One-photo proof + trạng thái check-in rõ ràng** | Giữ thao tác nhẹ, vẫn tạo bằng chứng đủ tin cậy cho MVP |
 
 ### 4.2 Hai cơ chế cốt lõi (định nghĩa ngắn)
 
 - **Shared-state engine:** tiến độ cá nhân gắn vào biến trạng thái nhóm (**Squad Hearts**).  
-- **P2P Slap:** người dùng có quyền kích hoạt nhắc nhở trực tiếp (push ưu tiên cao) tới người đang PENDING gần giờ reset.  
+- **P2P Slap/Nudge:** người dùng có quyền kích hoạt nhắc nhở trực tiếp trong app tới người đang PENDING gần giờ reset.  
 
 ---
 
@@ -99,7 +99,7 @@
 | --- | --- | --- | --- |
 | **Top (Acquisition)** | Tạo nhận diện | TikTok/Reels (meme tình huống Slap), seeding cộng đồng FB | Người dùng “hiểu SOS trong 3 giây” |
 | **Mid (Activation)** | Tải app & vào nhóm | ASO từ khoá ngách; mời qua Zalo/Messenger/Discord | “Dark social” là kênh chốt mạnh nhất |
-| **Bottom (Retention/Referral)** | Duy trì & lan truyền | **Widget** + **Slap** + bắt buộc nhóm ≥2 người | Sản phẩm tự tạo viral loop |
+| **Bottom (Retention/Referral)** | Duy trì & lan truyền | **Challenge Hub** + **Notifications** + **Slap** + bắt buộc nhóm ≥2 người | Sản phẩm tự tạo viral loop |
 
 ---
 
@@ -125,10 +125,10 @@ Hai trục thị trường:
 | Nhóm chi phí | Hạng mục chính | Ghi chú |
 | --- | ---| --- |
 | **Build (R&D)** | Mobile (camera), backend realtime, UI/UX gamification; phí Apple/Google | Chi phí nền tảng bắt buộc |
-| **Run (Ops)** | Real-time DB (Firestore/DynamoDB), storage + CDN (S3/CloudFront), OTP SMS, push notification | Tăng theo người dùng & tần suất check-in |
-| **Grow (Growth)** | Campus ambassadors, seeding/meme content, đảm bảo push ưu tiên cao | Tối ưu CAC thấp nhờ viral loop |
+| **Run (Ops)** | Backend API, PostgreSQL, media storage/CDN, notification service | Tăng theo người dùng & tần suất check-in |
+| **Grow (Growth)** | Campus ambassadors, seeding/meme content, tối ưu thông điệp Slap/Nudge | Tối ưu CAC thấp nhờ viral loop |
 
-**Điểm tiết kiệm quan trọng:** peer-review giúp tránh chi phí AI/Computer Vision để kiểm duyệt ảnh.
+**Điểm tiết kiệm quan trọng:** photo proof đơn giản giúp tránh chi phí AI/Computer Vision ở giai đoạn MVP.
 
 ---
 
@@ -141,7 +141,7 @@ Hai trục thị trường:
 
 ### Tuyên bố giá trị tổng quát
 
-SnapOrSlap là ứng dụng giúp người trẻ xây dựng kỷ luật cá nhân và duy trì thói quen lâu hơn bằng cách biến việc rèn luyện hằng ngày thành một thử thách nhóm có trách nhiệm rõ ràng, ít ma sát thao tác và luôn hiện diện trên màn hình chính.
+SnapOrSlap là ứng dụng giúp người trẻ xây dựng kỷ luật cá nhân và duy trì thói quen lâu hơn bằng cách biến việc rèn luyện hằng ngày thành một thử thách nhóm có trách nhiệm rõ ràng, ít ma sát thao tác và có trạng thái tiến độ dễ theo dõi.
 
 ### 3 giá trị cốt lõi
 
@@ -228,24 +228,20 @@ Khung tuyên bố giá trị của SnapOrSlap được xây dựng dựa trên h
 #### Sản phẩm
 - Group habit challenge
 - Photo-based check-in
-- Peer Review / Reject
 - Slap reminder
 - Shared Hearts
-- Home Screen Widget
 - Challenge history / Rematch
 
 #### Giải pháp giảm nỗi đau
 - **Shared Hearts** giúp giảm xu hướng tự thỏa hiệp vì thất bại cá nhân giờ có hậu quả rõ ràng
 - **Group challenge** giúp giảm cảm giác rèn luyện một mình
 - **Slap** giúp giảm tình trạng trì hoãn hoặc quên nhiệm vụ
-- **Widget** giúp giảm việc quên trạng thái challenge và giảm ma sát khi theo dõi
 - **One-photo proof** giúp giảm sự phức tạp trong thao tác check-in
-- **Peer Review / Reject** giúp giảm tính hình thức của việc check-in
+- **Challenge Hub / Notifications** giúp giảm việc quên trạng thái challenge và giảm ma sát khi theo dõi
 
 #### Giải pháp tạo lợi ích
 - **Group accountability** giúp người dùng có trách nhiệm hơn với bản thân
 - **Shared Hearts** tạo động lực duy trì vì mỗi bước tiến có ý nghĩa với cả nhóm
-- **Widget visibility** tạo cảm giác challenge luôn hiện diện
 - **One-photo proof** giúp việc duy trì thói quen trở nên nhẹ hơn và dễ lặp lại hơn
 - **Peer visibility** giúp người dùng cảm thấy mình đang cố gắng cùng người khác, không đơn độc
 - **Step-based challenge structure** giúp người dùng cảm nhận tiến trình rõ ràng và dễ gắn bó hơn
@@ -275,7 +271,7 @@ Nói cách khác, **kỷ luật cá nhân là mục tiêu**, còn **trách nhi�
 | M0 | Tổng ảnh minh chứng | > 100 | Backend + camera chạy được dữ liệu thật |
 | M1 | Số squad duy trì > 7 ngày | 3–5 | Áp lực nhóm đủ để giữ chân ≥ 1 tuần |
 | M2 | Tổng lượt Slap thành công | > 150 | Tính năng “cà khịa” có tương tác thật |
-| M3 | Số lượt widget refresh | > 500 | Đồng bộ widget ổn định |
+| M3 | Số lượt xem Challenge Detail / History | > 500 | Người dùng theo dõi tiến độ và kết quả thường xuyên |
 | M4 | Critical bugs | < 3 | MVP đủ ổn định trên thiết bị thật |
 | M5 | Feedback cải tiến sâu | > 10 | Có dữ liệu nâng cấp vòng tiếp theo |
 

@@ -3,7 +3,7 @@
 # A1 — User Flows (Luồng người dùng)
 
 > **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*  
-> Tài liệu này mô tả các user flow quan trọng của MVP dựa trên SRS v1.0.0: Formation Flow, Core Loop (Check-in/Reject/Hearts), Slap (P2P Push), và Widget states.
+> Tài liệu này mô tả các user flow quan trọng của MVP dựa trên SRS v1.0.0: Friends, Formation Flow, Core Loop (Photo Check-in/Hearts), Slap/Nudge, Notification và History.
 
 ---
 
@@ -11,9 +11,9 @@
 
 1. [Flow 1 — Kết bạn (Friends: Accept/Decline)](#flow-1--kết-bạn-friends-acceptdecline)  
 2. [Flow 2 — Tạo Challenge + Formation (Strict Invitation)](#flow-2--tạo-challenge--formation-strict-invitation)  
-3. [Flow 3 — Core Loop: Check-in → Peer Review (Reject) → Reset Step → Hearts](#flow-3--core-loop-check-in--peer-review-reject--reset-step--hearts)  
-4. [Flow 4 — Slap (P2P Push Notification)](#flow-4--slap-p2p-push-notification)  
-5. [Flow 5 — Widget: Active vs Idle](#flow-5--widget-active-vs-idle)
+3. [Flow 3 — Core Loop: Photo Check-in → Reset Step → Hearts](#flow-3--core-loop-photo-check-in--reset-step--hearts)  
+4. [Flow 4 — Slap / Nudge Reminder](#flow-4--slap--nudge-reminder)  
+5. [Flow 5 — Notifications & History](#flow-5--notifications--history)
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
   C --> D[Chọn thành viên >= 1 từ Friends List]
   D --> E[Nhấn Create]
   E --> F[Challenge state = FORMATION]
-  F --> G[Gửi lời mời - push/in-app - tới các thành viên]
+  F --> G[Gửi lời mời trong app tới các thành viên]
   G --> H{Thành viên phản hồi?}
   H -->|Accept| I[Member state = JOINED]
   H -->|Decline| J[Member state = DECLINED]
@@ -64,15 +64,13 @@ flowchart TD
   M -->|Không| O[Challenge bị hủy tự động]
 ```
 
-## Flow 3 — Core Loop: Check-in → Peer Review (Reject) → Reset Step → Hearts
+## Flow 3 — Core Loop: Photo Check-in → Reset Step → Hearts
 
 ### Mục tiêu
 
 Trong mỗi Step:
 
 - mỗi người upload 01 ảnh (Rule of Proof)
-
-- người khác có thể Reject
 
 - đến giờ Reset: nếu còn người PENDING → trừ Heart
 
@@ -88,37 +86,28 @@ flowchart TD
   F --> G[Upload OK -> trạng thái user = DONE]
   D -->|DONE| H[Hiển thị ảnh đã upload]
 
-  %% Peer review
-  H --> I{Squadmate xem ảnh}
-  I -->|Accept ngầm| J[Không làm gì]
-  I -->|Reject| K[Reject ảnh]
-  K --> L[Xóa ảnh cũ + DONE -> PENDING]
-  L --> E
-
   %% Reset evaluation
-  C --> M[Đến thời điểm Reset Step]
-  M --> N{100% members DONE?}
-  N -->|Có| O[Step success -> giữ Hearts]
-  N -->|Không| P[Step fail -> Hearts - 1]
-  O --> Q[Step mới bắt đầu]
-  P --> Q
-  Q --> C
+  C --> I[Đến thời điểm Reset Step]
+  I --> J{100% members DONE?}
+  J -->|Có| K[Step success -> giữ Hearts]
+  J -->|Không| L[Step fail -> Hearts - 1]
+  K --> M[Step mới bắt đầu]
+  L --> M
+  M --> C
 ```
 
 ### Notes (SRS rules):
 
-Rule of Proof: mỗi Task/Step chỉ 01 ảnh để chứng minh kết quả cuối.
-
-- Reject: bất kỳ thành viên nào có thể Reject ảnh của người khác trong cùng Step.
+Rule of Proof: mỗi Task/Step dùng 01 ảnh để chứng minh kết quả cuối.
 
 - Hearts: fail step → trừ 1 Heart. Heart = 0 → Game Over.
 
 
-## Flow 4 — Slap (P2P Push Notification)
+## Flow 4 — Slap / Nudge Reminder
 
 ### Mục tiêu
 
-Tăng áp lực xã hội đúng lúc bằng hành động Slap đối với thành viên PENDING.
+Tăng áp lực xã hội đúng lúc bằng hành động Slap/Nudge đối với thành viên PENDING.
 
 ### Mermaid diagram
 
@@ -129,35 +118,32 @@ flowchart TD
   C -->|Không| D[Không hiển thị nút Slap]
   C -->|Có| E[Hiển thị nút Slap cạnh member PENDING]
   E --> F[User nhấn Slap]
-  F --> G[Gửi push notification + âm thanh cảnh báo]
-  G --> H[Thiết bị mục tiêu nhận Slap < 5s]
+  F --> G[Tạo in-app notification cho target]
+  G --> H[Target mở tab Notifications hoặc Challenge]
   H --> I[Target mở app -> vào Challenge View]
   I --> J[Thực hiện check-in để DONE]
 ```
 
 
 
-## Flow 5 — Widget: Active vs Idle
+## Flow 5 — Notifications & History
 
 ### Mục tiêu
 
-Widget là lớp “giám sát thụ động”, giúp người dùng thấy trạng thái mà không mở app.
+Notifications giúp người dùng theo dõi lời mời, Slap/Nudge và các sự kiện quan trọng. History giúp người dùng xem lại challenge đã hoàn thành, thất bại hoặc bị hủy.
 
 ### Mermaid diagram
 
 ```mermaid
 flowchart TD
-  A[Home Screen Widget] --> B{Có Challenge ACTIVE?}
-  B -->|Có| C[Widget state = ACTIVE]
-  B -->|Không| D[Widget state = IDLE]
-
-  C --> E[Hiển thị: Challenge name, current streak, Hearts]
-  C --> F{Có nguy cơ? - sắp reset hoặc có PENDING}
-  F -->|Không| G[Màu xanh: an toàn]
-  F -->|Có| H[Màu đỏ: nguy hiểm]
-
-  D --> I[Hiển thị: Leaderboard theo streak]
-  D --> J[CTA: Tạo Challenge mới]
+  A[Người dùng mở app] --> B[Tab Notifications]
+  B --> C[Xem lời mời challenge, friend request, slap/nudge]
+  C --> D{Notification liên quan Challenge?}
+  D -->|Có| E[Mở Challenge Detail]
+  D -->|Không| F[Đánh dấu đã đọc / xoá]
+  E --> G{Challenge đã kết thúc?}
+  G -->|Có| H[Hiển thị trong History]
+  G -->|Không| I[Tiếp tục check-in hoặc nudge]
 ```
 
 ### Điều hướng

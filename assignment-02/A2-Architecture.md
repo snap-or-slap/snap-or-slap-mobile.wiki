@@ -1,143 +1,119 @@
-# A2 — Architecture
+# A2 — Architecture (Kiến trúc hệ thống)
 
-This page documents the Assignment 2 design architecture for **Snap Or Slap**, based on the current mobile frontend, backend API, database migrations, and project documentation in this workspace.
-
-The architecture is designed around a proof-based social habit loop: users join challenges with friends, submit photo evidence, track group progress, and use playful nudges/slaps to keep members accountable.
+> **SnapOrSlap (SOS)** — *Snap to prove — Slap to move*  
+> Tài liệu này mô tả kiến trúc thiết kế của MVP dựa trên source code hiện tại: mobile app React Native/Expo, backend Next.js API, PostgreSQL, Cloudinary và các module chính.
 
 ---
 
-## Architecture Goals
+## 1) Mục tiêu kiến trúc
 
-| Goal | Design meaning |
+| Mục tiêu | Ý nghĩa trong sản phẩm |
 |---|---|
-| Social accountability | A challenge is not only a personal habit; it belongs to a group of accepted members. |
-| Photo-proof check-in | A check-in requires image evidence instead of a simple checkbox. |
-| Fast mobile interaction | Core actions are short: open app, check status, take photo, submit, nudge. |
-| Clear challenge lifecycle | Challenges move through formation, active, completed, failed, or cancelled states. |
-| Scalable separation | Mobile UI, API route handlers, PostgreSQL data, and media storage are separated. |
-| Implementation traceability | The design maps to concrete source folders, API routes, migrations, and tests. |
+| **Social accountability** | Thói quen cá nhân được đặt vào bối cảnh nhóm, nơi mỗi thành viên ảnh hưởng tới kết quả chung. |
+| **Photo-proof check-in** | Check-in yêu cầu ảnh minh chứng thay vì chỉ tick checkbox. |
+| **Fast mobile interaction** | Người dùng có thể mở app, xem trạng thái, chụp ảnh, submit hoặc slap/nudge nhanh. |
+| **Challenge lifecycle rõ ràng** | Challenge có các trạng thái Formation, Active, Completed, Failed, Cancelled. |
+| **Tách lớp dễ mở rộng** | Mobile UI, state/API layer, backend API, database và media storage tách biệt. |
+| **Bám sát MVP đã triển khai** | Mô tả dựa trên source, không thêm tính năng ngoài repo. |
 
 ---
 
-## High-Level System Diagram
+## 2) Sơ đồ tổng quan hệ thống
 
 ```mermaid
 flowchart LR
-  User["Mobile user"] --> App["React Native / Expo app"]
-  App --> Store["Redux Toolkit + RTK Query"]
-  Store --> Services["Feature services + API client"]
-  Services --> API["Next.js backend API /api"]
-  API --> DB[("PostgreSQL database")]
-  API --> Media["Cloudinary image storage"]
-  API --> Notifications[("In-app notifications table")]
-  API --> Cron["Cron route handlers"]
-  App --> Camera["Expo Camera"]
-  App --> LocalStorage["AsyncStorage session"]
+  User[Mobile User] --> App[React Native / Expo App]
+  App --> Store[Redux Toolkit + RTK Query]
+  Store --> Services[Feature Services + API Client]
+  Services --> API[Next.js Backend API]
+  API --> DB[(PostgreSQL)]
+  API --> Media[Cloudinary - Check-in Proof Images]
+  API --> Noti[(In-app Notifications)]
+  App --> Camera[Expo Camera]
+  App --> Local[AsyncStorage Session]
 ```
 
 ---
 
-## Mobile App Layer Diagram
+## 3) Kiến trúc mobile app
 
 ```mermaid
 flowchart TB
-  Entry["App.tsx / index.ts"] --> Provider["AppProvider"]
-  Provider --> Theme["ThemeProvider + design tokens"]
-  Provider --> Redux["Redux store"]
-  Provider --> Navigator["AppNavigator"]
+  Entry[App.tsx / index.ts] --> Provider[AppProvider]
+  Provider --> Theme[ThemeProvider + Design Tokens]
+  Provider --> Redux[Redux Store]
+  Redux --> RTK[RTK Query APIs]
+  Provider --> Navigator[AppNavigator]
 
-  Navigator --> Onboarding["OnboardingScreen"]
-  Navigator --> Auth["AuthNavigator: Login / Register"]
-  Navigator --> Setup["CompleteProfile / SetupPermissions"]
-  Navigator --> Home["HomeScreen"]
+  Navigator --> Onboarding[Onboarding]
+  Navigator --> Auth[Login / Register]
+  Navigator --> Setup[Complete Profile / Setup Permissions]
+  Navigator --> Home[HomeScreen]
 
-  Home --> Challenges["ChallengeHub / Detail / Create / Camera"]
-  Home --> Friends["FriendsHub / Requests / Add Friend / Profile Preview"]
-  Home --> Notifications["NotificationsScreen"]
-  Home --> Profile["ProfileScreen"]
-
-  Redux --> RTK["RTK Query injected APIs"]
-  RTK --> Services["auth, challenge, checkin, friend, profile, notification services"]
-  Services --> ApiClient["apiClient + apiRoutes + session"]
+  Home --> Challenges[Challenges Hub / Detail / Create / Camera]
+  Home --> Friends[Friends / Requests / Add Friend]
+  Home --> Notifications[Notifications]
+  Home --> Profile[Profile]
 ```
 
 ---
 
-## Feature-to-Module Mapping
+## 4) Mapping tính năng với module
 
-| Feature | Mobile source | Backend/API source | Notes |
+| Tính năng | Frontend source | Backend/API source | Ghi chú |
 |---|---|---|---|
-| Auth | `snap-or-slap-mobile/src/features/auth`, `src/store/api/authApi.ts` | `Backend/src/app/api/auth/*`, `Backend/src/lib/schemas/auth.ts` | Login, register, username check, refresh/signout, change password. |
-| Friends | `src/features/friends`, `src/store/api/friendApi.ts` | `Backend/src/app/api/friends/*`, `Backend/src/app/api/users/search/route.ts` | Friend list, search, requests, accept/decline, unfriend. |
-| Challenges | `src/features/challenges`, `src/store/api/challengeApi.ts` | `Backend/src/app/api/challenges/*`, `Backend/src/lib/schemas/challenge.ts` | Formation, active, history, invite, ready, leave, cancel, recreate. |
-| Check-in | `src/features/challenges/screens/CheckInCameraScreen.tsx`, `src/features/challenges/services/checkin.service.ts` | `Backend/src/app/api/challenges/[id]/checkins/route.ts`, `Backend/src/lib/services/proofUploadService.ts` | Expo Camera captures proof; multipart upload is handled by check-in endpoint. |
-| Nudge / Slap | `ChallengeDetailScreen.tsx`, `src/store/api/checkinApi.ts` | `Backend/src/app/api/challenges/[id]/nudge/[memberId]/route.ts` | UI label is slap; backend action is a nudge notification. |
-| History | `ChallengeHubScreen.tsx`, `ChallengeDetailScreen.tsx` | `Backend/src/app/api/users/me/challenges/history/route.ts`, `Backend/src/app/api/challenges/[id]/history/route.ts` | Finished challenge list and history detail. |
-| Notifications | `src/features/notifications`, `src/store/api/notificationApi.ts` | `Backend/src/app/api/notifications/*`, `Backend/src/app/api/sync/route.ts` | In-app notification list, mark read, delete, overlay sync. |
-| Widget summary | `src/store/api/widgetApi.ts` | `Backend/src/app/api/widget/summary/route.ts` | Compact current-streak, active challenge, unread notification data. |
+| Auth | `src/features/auth`, `src/store/api/authApi.ts` | `Backend/src/app/api/auth/*` | Login, register, refresh, signout, username check. |
+| Profile | `src/features/profile` | `Backend/src/app/api/users/me*` | Setup profile, settings, stats, delete account. |
+| Friends | `src/features/friends`, `src/store/api/friendApi.ts` | `Backend/src/app/api/friends/*`, `users/search` | Friend list, request, accept/decline, unfriend. |
+| Challenges | `src/features/challenges`, `src/store/api/challengeApi.ts` | `Backend/src/app/api/challenges/*` | Create, list, detail, invite, join, ready, leave, cancel, history. |
+| Photo Check-in | `CheckInCameraScreen.tsx`, `checkin.service.ts` | `Backend/src/app/api/challenges/[id]/checkins/route.ts` | Capture ảnh, upload multipart, lưu `evidence_url`. |
+| Slap / Nudge | `ChallengeDetailScreen.tsx`, `checkinApi.ts` | `Backend/src/app/api/challenges/[id]/nudge/[memberId]/route.ts` | Tạo in-app notification cho member pending. |
+| Notifications | `src/features/notifications`, `notificationApi.ts` | `Backend/src/app/api/notifications/*`, `sync/route.ts` | Inbox notification, mark read, delete, overlay sync. |
+| History | `ChallengeHubScreen.tsx`, `ChallengeDetailScreen.tsx` | `users/me/challenges/history`, `challenges/[id]/history` | Xem challenge đã kết thúc và evidence feed. |
 
 ---
 
-## Technology Fit
+## 5) Vì sao React Native / Expo phù hợp?
 
-The source confirms a React Native / Expo mobile frontend:
+Source xác nhận mobile app dùng React Native / Expo:
 
-- `snap-or-slap-mobile/package.json` uses `expo`, `react-native`, `expo-camera`, `expo-image-picker`, `expo-notifications`, and `expo-updates`.
-- `snap-or-slap-mobile/eas.json` defines EAS development, preview APK, and production Android build profiles.
-- `snap-or-slap-mobile/src/app/AppProvider.tsx` wires `SafeAreaProvider`, theme provider, and Redux store.
-- `snap-or-slap-mobile/src/store/index.ts` configures Redux Toolkit and RTK Query.
+- `snap-or-slap-mobile/package.json` có `expo`, `react-native`, `expo-camera`, `expo-image-picker`, `expo-notifications`, `expo-updates`.
+- `snap-or-slap-mobile/eas.json` có profile `development`, `preview` APK và `production`.
+- `src/app/AppProvider.tsx` setup `SafeAreaProvider`, theme và Redux store.
+- `src/store/index.ts` dùng Redux Toolkit + RTK Query.
 
-Expo is appropriate for this MVP because the product needs camera capture, Android APK distribution, fast iteration, and managed build profiles while still supporting native device capabilities.
+Expo phù hợp với MVP vì cần camera flow, build APK nhanh, thử nghiệm trên Android, và dễ cấu hình môi trường qua EAS.
 
 ---
 
-## How the Architecture Supports MVP Flows
+## 6) Kiến trúc hỗ trợ MVP flow như thế nào?
 
-| MVP flow | Architecture support |
+| MVP flow | Hỗ trợ kỹ thuật |
 |---|---|
-| Login / Register | Auth screens call auth services, which call `/api/auth/login` and `/api/auth/register`; session values are persisted through `src/services/api/session.ts`. |
-| View / Join / Create Challenge | Challenge screens use `challengeApi` and `challenges.service.ts` against `/api/challenges`, `/join`, `/invite`, and `/ready`. |
-| Invite friends / Accept friend request | Friends screens and challenge detail use friend APIs and challenge invite APIs. |
-| Photo check-in | `CheckInCameraScreen` captures a photo with Expo Camera and submits multipart form data to `/api/challenges/{id}/checkins`. |
-| Nudge / Slap member | `ChallengeDetailScreen` calls the nudge mutation; the backend creates a `nudge` notification with rate limiting. |
-| View history | Challenge hub history segment calls `/api/users/me/challenges/history`; challenge detail can display evidence feed/gallery. |
-| Receive notifications | Notifications are stored in PostgreSQL and read through `/api/notifications`; no push token registration route is present in the current backend. |
+| Login / Register | Auth screens gọi `auth.service.ts`, backend trả user + token, session lưu bằng AsyncStorage. |
+| Create Challenge | Wizard tạo challenge validate form, map payload rồi gọi `POST /api/challenges`. |
+| Invite / Join | Challenge API tạo member invite, notification; member accept qua `/join`. |
+| Photo Check-in | Camera screen chụp ảnh, gửi multipart `proof`, backend upload Cloudinary và insert `checkins`. |
+| Slap / Nudge | UI chỉ hiển thị khi member pending; backend tạo notification và chặn spam theo cycle. |
+| History | Finished challenge được đọc qua history endpoints và hiển thị trong History segment. |
+| Notifications | Backend lưu notification trong DB; app hiển thị trong tab Notifications. |
 
 ---
 
-## Design vs Implementation Notes
+## 7) Ghi chú Design vs Implementation
 
-| Area | Design intent | Implemented behavior found in source |
+| Chủ đề | Design intent | Implemented behavior |
 |---|---|---|
-| Social habit squad | Group habit accountability with friends. | `challenge_members`, friend requests, challenge invite/join/ready APIs are implemented. |
-| Photo proof | Users submit photo evidence for the current cycle. | Camera screen and multipart upload through `/checkins` are implemented; Cloudinary upload service is present. |
-| Slap/Nudge | Playful pressure to remind members. | Slap UI maps to `POST /api/challenges/{id}/nudge/{memberId}` and creates an in-app notification. |
-| Push notifications | Product concept includes notifications. | Current source supports in-app notifications; no Expo push token registration API was found. |
-| Authentication | JWT/token-based authenticated app. | Auth endpoints issue JWT access tokens and refresh tokens; most feature APIs still require `user_id` query params. |
-| Media storage | Cloud-based media storage for proof images. | `Backend/src/lib/services/proofUploadService.ts` uses Cloudinary, but Cloudinary variables are not listed in `Backend/.env.example`. |
-| Navigation | Mobile-first flow navigation. | App uses a local route state inside `HomeScreen`; placeholder files `src/navigation/RootNavigator.tsx` and `routes.ts` are not active. |
-| CI/CD | Automated quality checks. | Jest and SonarCloud configs exist; `.github/workflows` was not present in this workspace snapshot. |
+| Photo proof | Check-in cần bằng chứng ảnh. | Đã có camera screen và multipart upload trong `/checkins`. |
+| Shared Hearts | Fail cycle ảnh hưởng tới cả squad. | Schema và cron/service có `hearts_left`, `total_hearts`, heart deduction. |
+| Slap/Nudge | Bạn bè nhắc người pending. | Backend tạo in-app notification type `nudge`; không thay đổi check-in state. |
+| Auth | App có token/session. | Auth issue JWT + refresh token; nhiều feature route vẫn yêu cầu `user_id` query. |
+| Media storage | Ảnh proof lưu cloud. | Cloudinary service tồn tại; cần cấu hình env vars trên deployment. |
+| Navigation | Mobile flow đơn giản, tập trung. | `HomeScreen` dùng local route state thay vì navigation library đầy đủ. |
 
 ---
 
-## Evidence Inspected
+### Điều hướng
 
-- `snap-or-slap-mobile/package.json`
-- `snap-or-slap-mobile/app.json`
-- `snap-or-slap-mobile/eas.json`
-- `snap-or-slap-mobile/src/app/AppNavigator.tsx`
-- `snap-or-slap-mobile/src/store/index.ts`
-- `snap-or-slap-mobile/src/store/api/*`
-- `snap-or-slap-mobile/src/services/api/*`
-- `snap-or-slap-mobile/src/features/*`
-- `Backend/src/app/api/**/route.ts`
-- `Backend/src/lib/db/migrations/*.sql`
-- `Backend/src/lib/services/proofUploadService.ts`
-- `Backend/railway.toml`
-
----
-
-### Navigation
-
-- Next: [A2 — Database](A2-Database)
+- Sau: [A2 — Database](A2-Database)
 - Home: [Home](../Home)

@@ -29,17 +29,17 @@ Trong khi các nền tảng giải trí như TikTok/Instagram vẫn thống tr�
 
 - **Công cụ tự cải thiện đơn độc** (ví dụ: Alarmy, các habit tracker cá nhân) [[11]](#ref-11)
 
-- **Widget xã hội thụ động** (ví dụ: Locket) [[9]](#ref-9)
+- **Trải nghiệm xã hội thụ động** (ví dụ: Locket) [[9]](#ref-9)
 
 ### Điểm đổi mới cốt lõi của SnapOrSlap
 
 SnapOrSlap tổng hợp 3 “vectơ” thị trường quan trọng:
 
-1. **Widget-first:** tận dụng “bất động sản hiển thị” có giá trị nhất — màn hình chính.
+1. **Status-first:** biến trạng thái challenge, check-in và Hearts thành thông tin dễ hiểu trong app.
 
 2. **Shared fate (Squad hearts):** “số phận chung” của cả nhóm, tạo áp lực trách nhiệm thật.
 
-3. **The Slap:** cơ chế can thiệp trực tiếp (push notification mang tính “cú hích”).
+3. **The Slap:** cơ chế can thiệp trực tiếp bằng in-app notification/reminder mang tính “cú hích”.
 
 **Kết luận chính:** thị trường habit tracker đã đông đúc, nhưng vẫn còn cơ hội “đại dương xanh” cho một nền tảng **game hoá hậu quả xã hội của thất bại**, thay vì chỉ thưởng cho thành công cá nhân.
 
@@ -49,13 +49,13 @@ SnapOrSlap tổng hợp 3 “vectơ” thị trường quan trọng:
 
 Hệ sinh thái mobile có thể phân tầng thành các nhóm sau:
 
-- **Widget xã hội** (social widgets)
+- **Trải nghiệm xã hội thân mật** (close-circle social)
 - **Tiện ích hạng nặng** (hardcore utilities)
 - **Công cụ toàn diện** (all-in-one utilities)
 - **Nền tảng game hoá kiểu RPG**
 - **Mạng xã hội “chân thực”** (authentic social)
 
-SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thuần là “habit tracker”, mà là một **trải nghiệm xã hội có rủi ro** (risk-driven social loop) vận hành bằng widget + shared fate + slap.
+SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thuần là “habit tracker”, mà là một **trải nghiệm xã hội có rủi ro** (risk-driven social loop) vận hành bằng photo proof + shared fate + slap.
 
 ---
 
@@ -65,18 +65,18 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 | Đối thủ | Nhóm sản phẩm | Giá trị cốt lõi | Cơ chế xã hội | Chiến lược giữ chân | Phàn nàn chính (nguyên nhân churn) | Hàm ý cho SOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Locket Widget** [[9]](#ref-9) | Widget xã hội | Thân mật không ma sát: ảnh bạn bè hiển thị ngay màn hình chính | Nhóm nhỏ/1-1, riêng tư | Dopamine từ ảnh mới xuất hiện bất ngờ | “Vô nghĩa/nhàm chán”, widget thành “khung trống” khi bạn bè ít đăng | Widget phải là **bảng trạng thái** (đỏ/xanh), không chỉ là khung ảnh |
-| **HelloHabit** [[10]](#ref-10) | All-in-one utility | Theo dõi thói quen + timer + nhật ký + widget | Community kiểu feed (tuỳ chọn) | Tiện ích cá nhân, widget đa dạng | Xã hội thụ động, thiếu ràng buộc nhóm | SOS phải giữ DNA “trò chơi sinh tồn xã hội”, không phải tool cá nhân |
+| **Locket** [[9]](#ref-9) | Social photo sharing | Thân mật không ma sát: ảnh bạn bè xuất hiện trong vòng thân thiết | Nhóm nhỏ/1-1, riêng tư | Dopamine từ ảnh mới xuất hiện bất ngờ | Dễ “vô nghĩa/nhàm chán” khi thiếu nhiệm vụ cụ thể | SOS cần biến tương tác thân mật thành **trạng thái hành động**: ai đã check-in, ai đang pending |
+| **HelloHabit** [[10]](#ref-10) | All-in-one utility | Theo dõi thói quen + timer + nhật ký | Community kiểu feed (tuỳ chọn) | Tiện ích cá nhân, nhiều công cụ | Xã hội thụ động, thiếu ràng buộc nhóm | SOS phải giữ DNA “trò chơi sinh tồn xã hội”, không phải tool cá nhân |
 | **Alarmy** [[11]](#ref-11) | Hardcore utility | Ép thức dậy bằng nhiệm vụ (đặc biệt nhiệm vụ chụp ảnh) | Không có (đơn độc) | Sợ thất bại đời thực → phụ thuộc tiện ích | Căng thẳng, lo âu, cô lập | “Đánh cắp” cơ chế proof, nhưng chuyển cảm xúc từ áp lực máy móc sang trách nhiệm với bạn bè |
-| **Habitica** [[12]](#ref-12) | RPG gamification | Biến việc đời thực thành RPG (XP, vật phẩm, boss) | Party/boss battle, shared fate | Chi phí chìm (đầu tư nhân vật) | Quá phức tạp, “game quản lý” thành việc vặt | Giữ shared fate nhưng **loại bỏ** quản trị RPG; hiển thị thiệt hại ngay widget |
+| **Habitica** [[12]](#ref-12) | RPG gamification | Biến việc đời thực thành RPG (XP, vật phẩm, boss) | Party/boss battle, shared fate | Chi phí chìm (đầu tư nhân vật) | Quá phức tạp, “game quản lý” thành việc vặt | Giữ shared fate nhưng **loại bỏ** quản trị RPG; hiển thị thiệt hại bằng Hearts và trạng thái nhóm |
 | **BeReal** [[13]](#ref-13) | Authentic social | Chân thực theo cửa sổ thời gian | Đồng thời: muốn xem phải đăng | FOMO + streak | Lặp lại, nội dung tầm thường, thiếu tiến triển có mục đích | SOS cần “mục đích” rõ: tiến độ + sống còn của nhóm |
-| **Squad / HabitShare / WinToday** [[14]](#ref-14) [[15]](#ref-15) [[16]](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **widget visibility** + **slap can thiệp** + **hearts rủi ro** |
+| **Squad / HabitShare / WinToday** [[14]](#ref-14) [[15]](#ref-15) [[16]](#ref-16) | Social habit | Trách nhiệm nhóm qua check-in | Nhóm thử thách 10–30 ngày | Nghĩa vụ xã hội + progress report | UI “bảng tính”, tương tác thấp, thiếu “tính rủi ro” trực quan | SOS khác biệt nhờ **photo proof** + **slap can thiệp** + **hearts rủi ro** |
 
 ### 3.1 Hình ảnh minh hoạ đối thủ (logo / giao diện)
 
 | Ứng dụng | Hình (logo/screenshot) | Nguồn |
 | --- | ---: | --- |
-| Locket Widget | ![locket-ui](images/market-research/locket-ui.jpg) | [[9]](#ref-9) |
+| Locket | ![locket-ui](images/market-research/locket-ui.jpg) | [[9]](#ref-9) |
 | HelloHabit | ![hellohabit-ui](images/market-research/hellohabit-ui.png) | [[10]](#ref-10) |
 | Alarmy | ![alarmy-ui](images/market-research/alarmy-ui.jpg) | [[11]](#ref-11) |
 | Habitica | ![habitica-ui](images/market-research/habitica-ui.png) | [[12]](#ref-12) |
@@ -88,22 +88,22 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 ## 4) Phân tích sâu theo nhóm đối thủ
 
-### 4.1 Locket Widget — “Kiến trúc của sự thân mật số”
+### 4.1 Locket — “Kiến trúc của sự thân mật số”
 
 **Điểm mạnh**
 
-- Tiêu thụ nội dung gần như không ma sát (không cần mở app).
+- Tiêu thụ nội dung gần như không ma sát.
 - Phù hợp thẩm mỹ “thô” và xu hướng rời bỏ sự hoàn hảo kiểu Instagram.
 
 **Điểm yếu: vấn đề “khung hình trống”**
 
 - Thiếu “prompt” (lý do/nhiệm vụ) khiến nội dung nhanh cạn.
-- Widget trở thành “không gian chết” khi bạn bè ngừng đăng.
+- Trải nghiệm trở thành “không gian chết” khi bạn bè ngừng đăng.
 - Không có đồng bộ/hạn chót → tương tác rời rạc.
 
 **Hàm ý cho SOS**
 
-- Mượn “hạ tầng widget”, nhưng biến widget thành **bảng trạng thái sinh tử** (đỏ/xanh), dù có ảnh hay không vẫn có ý nghĩa hành động.
+- Mượn tinh thần “nhẹ và thân mật”, nhưng biến tương tác thành **trạng thái hành động**: ai đã check-in, ai pending, nhóm còn bao nhiêu Hearts.
 
 ---
 
@@ -111,7 +111,7 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 **Điểm mạnh**
 
-- Hệ widget phong phú, đồng bộ tốt, tiện ích đa năng.
+- Hệ tiện ích phong phú, đồng bộ tốt, nhiều công cụ hỗ trợ thói quen.
 
 **Điểm yếu**
 
@@ -120,7 +120,7 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 **Hàm ý cho SOS**
 
-- SOS phải định vị là **trò chơi sinh tồn xã hội**. Widget không chỉ để xem tiến độ bản thân, mà để thấy “bạn mình đang nguy”.
+- SOS phải định vị là **trò chơi sinh tồn xã hội**: người dùng không chỉ xem tiến độ bản thân, mà còn thấy “bạn mình đang nguy”.
 
 ---
 
@@ -152,7 +152,7 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 **Hàm ý cho SOS**
 
-- Shared fate nên được “nén” thành một chỉ số dễ hiểu: **Squad hearts** + hiển thị trực quan trên widget.
+- Shared fate nên được “nén” thành một chỉ số dễ hiểu: **Squad hearts** + trạng thái nhóm rõ ràng trong Challenge Hub.
 
 ---
 
@@ -165,26 +165,26 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 **Điểm yếu**
 
-- UI giống bảng tính; thiếu hiển thị thụ động kiểu widget; thiếu can thiệp quyết liệt.
+- UI giống bảng tính; thiếu cảm giác khẩn cấp; thiếu can thiệp quyết liệt.
 
 **Hàm ý cho SOS**
 
-- Khác biệt bằng: **không thể trốn tránh** (widget), **có vũ khí can thiệp** (slap), và **có rủi ro nhóm** (hearts).
+- Khác biệt bằng: **photo proof khó lướt qua**, **có vũ khí can thiệp** (slap), và **có rủi ro nhóm** (hearts).
 
 ---
 
 ## 5) Khoảng trống & cơ hội “đại dương xanh”
 
-### 5.1 “Widget của sự cô đơn” → trạng thái xã hội có mục đích
+### 5.1 “Tương tác xã hội rỗng” → trạng thái xã hội có mục đích
 
 **Khoảng trống:**  
 
-- Locket: hiển thị bạn bè tuyệt vời nhưng về lâu dài vô nghĩa.  
-- HelloHabit: widget hữu ích nhưng chỉ cá nhân, thiếu rủi ro tương tác.
+- Locket: tương tác bạn bè nhẹ nhưng về lâu dài có thể thiếu mục đích.  
+- HelloHabit: tiện ích hữu ích nhưng chủ yếu cá nhân, thiếu rủi ro tương tác.
 
-**Cơ hội cho SOS (widget-first + proof-based):**
+**Cơ hội cho SOS (status-first + proof-based):**
 
-- Widget trở thành **bảng trạng thái** của cả squad:
+- Challenge Hub trở thành **bảng trạng thái** của cả squad:
   - **Xanh:** an toàn (done)
   - **Đỏ:** nguy hiểm/xấu hổ (pending → sắp mất heart)
 
@@ -212,7 +212,7 @@ SnapOrSlap cần được đánh giá trong bức tranh đó: không đơn thu�
 
 **Cơ hội cho SOS (team pressure / squad hearts):**
 
-- Bỏ hết RPG, giữ “sống còn”: một người fail → cả team mất heart, hiển thị ngay trên widget.
+- Bỏ hết RPG, giữ “sống còn”: một người fail → cả team mất heart, hiển thị ngay trong trạng thái challenge.
 
 ---
 
@@ -225,7 +225,7 @@ Không định vị SOS là “habit tracker”.
 
 ### 6.2 “Flywheel” độc bản (khó sao chép)
 
-1. **Widget-first:** nhắc liên tục, giảm “quên mở app”.  
+1. **Status-first:** trạng thái rõ ràng, giảm “mở app nhưng không biết làm gì”.  
 2. **Squad hearts (shared fate):** giữ chân lõi.  
 3. **Proof-based:** tăng tính toàn vẹn và niềm tin.  
 4. **Close circle:** thân mật, ít trình diễn, ít độc hại.  
@@ -235,8 +235,8 @@ Không định vị SOS là “habit tracker”.
 
 | Ưu tiên | Hạng mục | Lý do |
 |---|---|---|
-| P0 | The slap (push can thiệp mạnh, nếu user cho phép) | Tạo khác biệt và “rủi ro xã hội” rõ ràng |
-| P0 | Widget trạng thái realtime (đỏ/xanh + hearts) | Biến widget thành “bảng sinh tử” |
+| P0 | The slap / nudge reminder | Tạo khác biệt và “rủi ro xã hội” rõ ràng |
+| P0 | Challenge Hub trạng thái rõ ràng (Active / Formation / History + hearts) | Biến tiến độ nhóm thành “bảng sinh tử” trong app |
 | P1 | Ngôn ngữ sinh tồn (UI copywriting) | Tăng tính “game”, giảm cảm giác “tool” |
 | P1 | Proof-based camera flow tối giản | Giảm thao tác, tăng tần suất check-in |
 
@@ -272,7 +272,7 @@ Không định vị SOS là “habit tracker”.
 
 ### Nguồn app pages (dùng để đối chiếu & lấy hình minh hoạ)
 
-9. <a id="ref-9"></a> Locket Widget — Google Play listing.  
+9. <a id="ref-9"></a> Locket — Google Play listing.  
    <https://play.google.com/store/apps/details?hl=en&id=com.locket.Locket>
 
 10. <a id="ref-10"></a> HelloHabit — Google Play listing.  

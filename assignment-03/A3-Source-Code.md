@@ -1,43 +1,39 @@
-# A3 — Source Code
+# A3 — Source Code (Mã nguồn triển khai)
 
-This page documents the implemented source code structure for the Snap Or Slap MVP. It covers the mobile app, backend API, landing page source, major implementation flows, and known limitations based on the repository snapshot.
+> Trang này mô tả cấu trúc source code đã triển khai cho SnapOrSlap MVP, dựa trên workspace hiện tại.
 
 ---
 
-## Repository Overview
+## 1) Repository overview
 
-| Folder | Purpose |
+| Folder | Vai trò |
 |---|---|
-| `snap-or-slap-mobile/` | React Native / Expo mobile application, design system, feature screens, service layer, tests, EAS config, and landing page source under `docs/`. |
-| `Backend/` | Next.js App Router backend API, PostgreSQL migrations, route handlers, services, schemas, tests, Railway deployment config, and OpenAPI JSON. |
+| `snap-or-slap-mobile/` | Mobile app React Native / Expo, design system, features, service layer, tests, EAS config và landing page source trong `docs/`. |
+| `Backend/` | Next.js backend API, PostgreSQL migrations, route handlers, services, schemas, tests, Railway config và OpenAPI JSON. |
 | `snap-or-slap-mobile.wiki/` | GitHub Wiki documentation. |
 
 ---
 
-## Tech Stack
+## 2) Tech stack
 
-| Layer | Technology | Purpose | Evidence/source path |
+| Layer | Technology | Mục đích | Evidence |
 |---|---|---|---|
-| Mobile framework | React Native | Native mobile UI. | `snap-or-slap-mobile/package.json` |
-| Mobile tooling | Expo SDK 55, EAS | Development, device APIs, APK/AAB builds, OTA config. | `package.json`, `app.json`, `eas.json` |
-| Language | TypeScript | Typed frontend and backend code. | `tsconfig.json` in both projects |
-| State | Redux Toolkit, RTK Query | App auth state and API cache/mutations. | `src/store/index.ts`, `src/store/api/*` |
-| Local storage | AsyncStorage | Session persistence. | `src/services/api/session.ts` |
-| Device camera | `expo-camera` | Photo-proof check-in capture. | `CheckInCameraScreen.tsx`, `package.json` |
-| Notifications package | `expo-notifications` | Mobile notification capability dependency. | `package.json` |
-| Backend framework | Next.js 15 App Router | API route handlers under `/api`. | `Backend/package.json`, `Backend/src/app/api/**/route.ts` |
-| Database | PostgreSQL via `pg` | Persistent app data. | `Backend/src/lib/db.ts`, migrations |
-| Validation | Zod | Request validation. | `Backend/src/lib/schemas/*` |
-| Auth | bcrypt, jsonwebtoken, refresh token hashes | Password hashing and token issuance. | `Backend/src/app/api/auth/*`, `Backend/src/lib/auth/tokens.ts` |
-| Media storage | Cloudinary | Check-in proof image upload. | `Backend/src/lib/services/proofUploadService.ts` |
-| Testing | Jest, Testing Library, ts-jest, jest-expo | Unit/component/API tests. | `jest.config.js`, `Backend/jest.config.ts` |
-| Code quality | SonarCloud config | Coverage and quality reporting. | `sonar-project.properties` in both projects |
-| Backend deployment | Railway / Nixpacks | Backend build and run. | `Backend/railway.toml` |
-| Landing page | Static HTML/CSS/JS | Public project site. | `snap-or-slap-mobile/docs/*` |
+| Mobile | React Native + Expo SDK 55 | Xây app mobile và dùng device APIs. | `snap-or-slap-mobile/package.json` |
+| Language | TypeScript | Type safety cho FE/BE. | `tsconfig.json` |
+| State | Redux Toolkit + RTK Query | Auth state, API cache, mutations. | `src/store/index.ts`, `src/store/api/*` |
+| Local session | AsyncStorage | Lưu user/session trên device. | `src/services/api/session.ts` |
+| Camera | `expo-camera` | Chụp ảnh proof. | `CheckInCameraScreen.tsx` |
+| Backend | Next.js 15 App Router | API route handlers. | `Backend/src/app/api/**/route.ts` |
+| Database | PostgreSQL + `pg` | Lưu users, challenges, checkins, notifications. | `Backend/src/lib/db.ts` |
+| Validation | Zod | Validate request body/query. | `Backend/src/lib/schemas/*` |
+| Auth | bcrypt + jsonwebtoken | Hash password, issue JWT. | `Backend/src/app/api/auth/*` |
+| Media | Cloudinary | Upload ảnh check-in. | `Backend/src/lib/services/proofUploadService.ts` |
+| Testing | Jest, Testing Library, ts-jest | Unit/component/API tests. | `jest.config.js`, `Backend/jest.config.ts` |
+| Deploy | EAS, Railway, Vercel | APK, backend API, landing page. | `eas.json`, `railway.toml`, `docs/README.md` |
 
 ---
 
-## Frontend Structure
+## 3) Frontend structure
 
 ```text
 snap-or-slap-mobile/
@@ -55,13 +51,8 @@ snap-or-slap-mobile/
 │   │   ├── home/
 │   │   ├── notifications/
 │   │   ├── onboarding/
-│   │   ├── profile/
-│   │   └── widget/
+│   │   └── profile/
 │   ├── services/
-│   │   ├── api/
-│   │   ├── analytics/
-│   │   ├── notifications/
-│   │   └── storage/
 │   ├── shared/
 │   ├── store/
 │   ├── test-utils/
@@ -69,32 +60,28 @@ snap-or-slap-mobile/
 └── docs/
 ```
 
-| Area | Source |
+| Khu vực | Source |
 |---|---|
 | App entry | `App.tsx`, `index.ts`, `src/app/RootLayout.tsx` |
 | Provider setup | `src/app/AppProvider.tsx` |
-| Runtime flow | `src/app/AppNavigator.tsx` |
-| Navigation shell | `src/features/home/screens/HomeScreen.tsx`, `HomeBottomTabBar.tsx` |
-| Design system | `src/design-system/components`, `src/design-system/tokens`, `src/design-system/theme`, `src/design-system/icons` |
+| App flow | `src/app/AppNavigator.tsx` |
+| Home shell | `src/features/home/screens/HomeScreen.tsx` |
+| Design system | `src/design-system/components`, `tokens`, `theme`, `icons` |
 | API client | `src/services/api/apiClient.ts`, `apiRoutes.ts`, `session.ts`, `mappers.ts` |
-| State management | `src/store/index.ts`, `src/store/slices/authSlice.ts`, `src/store/api/*` |
+| State | `src/store/index.ts`, `src/store/slices/authSlice.ts`, `src/store/api/*` |
 | Feature services | `src/features/*/services/*.ts` |
-| Assets | `assets/`, `src/figma-screen-references/`, `docs/assets/` |
-| Config/env | `.env.example`, `app.json`, `eas.json`, `sonar-project.properties`, `jest.config.js` |
 
 ---
 
-## Backend Structure
+## 4) Backend structure
 
 ```text
 Backend/
 ├── src/
-│   ├── app/
-│   │   └── api/
+│   ├── app/api/
 │   └── lib/
 │       ├── auth/
-│       ├── db/
-│       │   └── migrations/
+│       ├── db/migrations/
 │       ├── middleware/
 │       ├── schemas/
 │       └── services/
@@ -105,93 +92,86 @@ Backend/
 └── sonar-project.properties
 ```
 
-| Area | Source |
+| Khu vực | Source |
 |---|---|
-| API entry points | `Backend/src/app/api/**/route.ts` |
-| Routing/controllers | Next.js route handlers grouped by folder path. |
-| Services | `Backend/src/lib/services/*` |
-| Database connection | `Backend/src/lib/db.ts` |
-| Database schema | `Backend/src/lib/db/migrations/*.sql` |
-| Validation schemas | `Backend/src/lib/schemas/*.ts` |
-| Auth helpers | `Backend/src/lib/auth/tokens.ts`, `Backend/src/lib/middleware/withAuth.ts` |
-| File/media upload | `Backend/src/lib/services/proofUploadService.ts` |
-| Config/env | `Backend/src/lib/config.ts`, `Backend/.env.example` |
-| API docs | `Backend/src/app/api/docs/openapi.json`, `Backend/src/app/api/docs/ui/route.ts` |
+| API route handlers | `Backend/src/app/api/**/route.ts` |
+| DB connection | `Backend/src/lib/db.ts` |
+| DB schema | `Backend/src/lib/db/migrations/*.sql` |
+| Validation | `Backend/src/lib/schemas/*.ts` |
+| Auth helper | `Backend/src/lib/auth/tokens.ts` |
+| Upload ảnh | `Backend/src/lib/services/proofUploadService.ts` |
+| Config | `Backend/src/lib/config.ts`, `Backend/.env.example` |
+| API docs | `Backend/src/app/api/docs/openapi.json` |
 
 ---
 
-## Key Implemented Features
+## 5) Key implemented features
 
-| Feature | User value | Main files | Implementation status |
+| Feature | Giá trị người dùng | Main files | Trạng thái |
 |---|---|---|---|
-| Onboarding | Explains product concept before account creation. | `src/features/onboarding/*` | Implemented |
+| Onboarding | Hiểu concept trước khi dùng. | `src/features/onboarding/*` | Implemented |
 | Login/Register | Account-based access. | `src/features/auth/*`, `Backend/src/app/api/auth/*` | Implemented |
-| Profile setup | Lets new users complete profile and setup flow. | `src/features/profile/*`, `Backend/src/app/api/users/me*` | Implemented |
-| Friends | Build social graph for invitations. | `src/features/friends/*`, `Backend/src/app/api/friends/*`, `users/search` | Implemented |
-| Challenge hub | View active, formation, and history challenges. | `ChallengeHubScreen.tsx`, `challengeApi.ts`, `/api/challenges` | Implemented |
-| Create challenge | Configure title, schedule, rules, privacy, invited friends. | `CreateChallengeScreen.tsx`, `createChallengeValidation.ts`, `/api/challenges` | Implemented |
-| Challenge detail | View members, hearts, readiness, stats, evidence, management actions. | `ChallengeDetailScreen.tsx`, `/api/challenges/{id}` | Implemented |
-| Photo check-in | Capture proof photo and submit for current cycle. | `CheckInCameraScreen.tsx`, `checkin.service.ts`, `/checkins`, `proofUploadService.ts` | Implemented |
-| Nudge/Slap | Remind pending members. | `ChallengeDetailScreen.tsx`, `/nudge/{memberId}` | Implemented as in-app notification |
-| Notifications | Show and manage in-app notifications. | `src/features/notifications/*`, `/api/notifications`, `/api/sync` | Implemented |
-| History/recreate | View finished challenges and clone settings. | `/api/users/me/challenges/history`, `/api/challenges/{id}/history`, `/recreate` | Implemented |
-| Push notification registration | Device push delivery. | No route found. | Future improvement |
+| Profile setup | Hoàn tất hồ sơ và quyền ban đầu. | `src/features/profile/*` | Implemented |
+| Friends | Kết bạn để mời vào challenge. | `src/features/friends/*`, `Backend/src/app/api/friends/*` | Implemented |
+| Challenge Hub | Xem Active / Formation / History. | `ChallengeHubScreen.tsx`, `/api/challenges` | Implemented |
+| Create Challenge | Tạo challenge với rules, schedule, invites. | `CreateChallengeScreen.tsx`, `/api/challenges` | Implemented |
+| Challenge Detail | Theo dõi member, Hearts, proof, actions. | `ChallengeDetailScreen.tsx`, `/api/challenges/{id}` | Implemented |
+| Photo Check-in | Chụp ảnh proof và submit. | `CheckInCameraScreen.tsx`, `/checkins`, `proofUploadService.ts` | Implemented |
+| Slap/Nudge | Nhắc member pending. | `/api/challenges/{id}/nudge/{memberId}` | Implemented as in-app notification |
+| Notifications | Inbox và notification state. | `src/features/notifications/*`, `/api/notifications` | Implemented |
+| History/Recreate | Xem challenge đã kết thúc, clone settings. | `/history`, `/recreate` | Implemented |
 
 ---
 
-## Important Implementation Flows
+## 6) Implementation flows
 
 ### Authentication
 
 ```mermaid
 sequenceDiagram
   participant U as User
-  participant App as Mobile app
+  participant App as Mobile App
   participant API as Backend API
   participant DB as PostgreSQL
   U->>App: Login/Register
-  App->>API: POST /api/auth/login or /register
-  API->>DB: Read/create user and refresh token hash
+  App->>API: POST /api/auth/login hoặc /register
+  API->>DB: Read/create user + refresh token hash
   API-->>App: user + access_token + refresh_token
-  App->>App: Persist session in AsyncStorage
-  App->>API: Feature API calls with user_id query and Authorization header
+  App->>App: Save session bằng AsyncStorage
 ```
 
-### Challenge Creation and Joining
+### Create / Join Challenge
 
-The create flow lives in `CreateChallengeScreen.tsx`, validates the form, maps it to the backend payload, and calls `challengesService.createChallenge`. The backend inserts the challenge, creates the host membership, and creates invited member rows and notifications when invitees are supplied.
-
-Joining is handled through `/api/challenges/{id}/join`, while readiness is handled by `/api/challenges/{id}/ready`.
+`CreateChallengeScreen.tsx` validate form, map payload bằng `createChallengeMapper.ts`, rồi gọi `challengesService.createChallenge`. Backend insert challenge, host member, invited members và notification. Join/decline/ready dùng các route `/join`, `/decline`, `/ready`.
 
 ### Photo Check-in
 
-`CheckInCameraScreen.tsx` requests camera permission, captures a photo, optionally accepts a caption, and submits multipart form data through `submitCheckinWithPhoto`. The backend validates membership and active challenge state, prevents duplicate cycle check-ins, uploads the proof to Cloudinary, and inserts a `checkins` row.
+`CheckInCameraScreen.tsx` xin camera permission, chụp ảnh, cho phép caption, rồi gọi `submitCheckinWithPhoto`. Backend kiểm tra membership, active state, duplicate cycle, upload Cloudinary và insert `checkins`.
 
-### Nudge / Slap
+### Slap / Nudge
 
-The UI uses slap language. The backend endpoint is `/api/challenges/{id}/nudge/{memberId}`. It only creates a reminder notification; it does not mark a member done or deduct hearts. It prevents self-nudge, nudging a member who already checked in, and repeated nudges in the same cycle.
+UI dùng ngôn ngữ Slap; backend route là `/nudge/{memberId}`. Endpoint tạo notification, chặn tự nudge, chặn target đã check-in và chặn gửi lặp trong cùng cycle.
 
 ### History
 
-Challenge history is supported through a current-user finished challenge list and per-challenge history detail. The recreate endpoint can create a new formation challenge from a finished challenge.
+History segment đọc finished challenges qua `/users/me/challenges/history`; detail history đọc `/challenges/{id}/history`.
 
 ---
 
-## Code Quality Notes
+## 7) Code Quality Notes
 
-| Area | Notes |
+| Chủ đề | Ghi chú |
 |---|---|
-| Separation of concerns | Feature folders keep screens, components, services, types, tests, and utilities close together. |
-| Reusable UI | The app uses `Screen`, `AppText`, `Button`, `Card`, `Badge`, shared components, and design tokens. |
-| API abstraction | `apiRoutes.ts`, `apiClient.ts`, service files, DTO mappers, and RTK Query endpoint injection centralize network calls. |
-| Environment configuration | Frontend `.env.example` contains `EXPO_PUBLIC_API_BASE_URL`; backend `.env.example` contains DB/JWT/cron/app variables. |
-| Tests | Both frontend and backend use Jest with coverage reporters and thresholds. |
-| Known limitations | Feature APIs still rely heavily on `user_id` query params; push token registration is not implemented; Cloudinary env vars are not documented in backend `.env.example`; no `.github/workflows` folder was present in this workspace snapshot. |
+| Separation of concerns | Feature folders tách screens, components, services, types, tests, utils. |
+| Reusable UI | Dùng `Screen`, `AppText`, `Button`, `Card`, `Badge`, icons và theme tokens. |
+| API abstraction | `apiRoutes.ts`, `apiClient.ts`, service files, DTO mappers và RTK Query gom network logic. |
+| Env config | Frontend có `.env.example`; backend có `.env.example`, Railway config và config validation. |
+| Known limitations | Feature APIs còn dùng nhiều `user_id` query param; Cloudinary env vars cần bổ sung vào `.env.example`; không thấy `.github/workflows` trong workspace snapshot. |
 
 ---
 
-### Navigation
+### Điều hướng
 
-- Previous: [A2 — API Docs](../assignment-02/A2-API-Docs)
-- Next: [A3 — Testing Report](A3-Testing-Report)
+- Trước: [A2 — API Docs](../assignment-02/A2-API-Docs)
+- Sau: [A3 — Testing Report](A3-Testing-Report)
 - Home: [Home](../Home)

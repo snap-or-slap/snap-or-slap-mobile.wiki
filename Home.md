@@ -26,20 +26,21 @@
 
 ---
 
-## 1) Project Summary
+## 1) Tóm tắt dự án (Project Summary)
 
-**Snap Or Slap** is a social habit challenge mobile app. The MVP turns a personal commitment into a squad accountability game through photo-proof check-ins, group challenge status, shared hearts, and playful slap/nudge reminders.
+**Snap Or Slap** là ứng dụng mobile cho social habit challenge. MVP biến cam kết cá nhân thành một trò chơi trách nhiệm nhóm thông qua photo-proof check-in, trạng thái challenge rõ ràng, shared hearts và Slap/Nudge reminder.
 
-| Key link | URL |
+| Link quan trọng | URL |
 |---|---|
 | GitHub organization | [snap-or-slap](https://github.com/snap-or-slap) |
 | Mobile repository | [snap-or-slap-mobile](https://github.com/snap-or-slap/snap-or-slap-mobile) |
 | Landing page | [snap-or-slap-mobile.vercel.app](https://snap-or-slap-mobile.vercel.app/) |
 | Behance case study | [Snap Or Slap case study](https://www.behance.net/gallery/247641667/Snap-Or-Slap-A-Mobile-App-for-Social-Habit-Tracker) |
 | Figma design | [SOS App](https://www.figma.com/design/m0U0raXlIDOen0NE9AZZvS/SOS-App?t=gn6b0CzlxZMW7yDE-0) |
-| APK | TODO: add final APK download link |
-| Survey | TODO: add survey link |
-| Poster | TODO: add poster link |
+| APK build | [Expo EAS build](https://expo.dev/accounts/bkmobilesos/projects/MyApp/builds/7e78fbca-7780-4dec-90b7-6934cae6aa95) |
+| Poster | [Google Drive folder](https://drive.google.com/drive/folders/1Ix5UyfjznxxsPvKkDBvxZtRiphQmpPta?usp=sharing) |
+| Survey | [Google Drive folder](https://drive.google.com/drive/folders/1kHJX-jNnLlRA00rm7P4avKug2FL-CYL6?usp=sharing) |
+| Màn hình đã code | [Google Drive folder](https://drive.google.com/drive/folders/1ff2FPjfcCX-9XLZdIdtJLOIIDR-B_SXx?usp=sharing) |
 
 ---
 
@@ -70,7 +71,7 @@
 
 | Mục | Link | Nội dung |
 |---:|---|---|
-| 1 | [[A1 Project Overview]] | Project name, slogan, purpose, goals, scope |
+| 1 | [[A1 Project Overview]] | Tên dự án, slogan, mục tiêu, phạm vi |
 | 2 | [[A1 Market Research]] | Đối thủ, bảng so sánh, insights & gaps |
 | 3 | [[A1 Business Canvas]] | Business model canvas + chiến lược |
 | 4 | [[A1 MVP Features]] | Impact–Effort, ưu tiên MVP |
@@ -80,7 +81,7 @@
 
 | Mục | Link | Nội dung |
 |---:|---|---|
-| 1 | [A2 Architecture](assignment-02/A2-Architecture) | System architecture, mobile layers, feature mapping |
+| 1 | [A2 Architecture](assignment-02/A2-Architecture) | Kiến trúc hệ thống, mobile layers, feature mapping |
 | 2 | [A2 Database](assignment-02/A2-Database) | PostgreSQL schema, ERD, data lifecycle |
 | 3 | [A2 Wireframes](assignment-02/A2-Wireframes) | UI/UX design, screen inventory, prototype links |
 | 4 | [A2 API Docs](assignment-02/A2-API-Docs) | API groups, endpoint table, request/response examples |
@@ -89,9 +90,9 @@
 
 | Mục | Link | Nội dung |
 |---:|---|---|
-| 1 | [A3 Source Code](assignment-03/A3-Source-Code) | Implemented source structure and feature flows |
-| 2 | [A3 Testing Report](assignment-03/A3-Testing-Report) | Test strategy, test files, coverage evidence/TODOs |
-| 3 | [A3 User Guide](assignment-03/A3-User-Guide) | Android install guide and app usage flows |
+| 1 | [A3 Source Code](assignment-03/A3-Source-Code) | Cấu trúc source code và implementation flows |
+| 2 | [A3 Testing Report](assignment-03/A3-Testing-Report) | Testing strategy, test files, coverage evidence |
+| 3 | [A3 User Guide](assignment-03/A3-User-Guide) | Hướng dẫn cài APK Android và sử dụng app |
 | 4 | [A3 Deployment](assignment-03/A3-Deployment) | EAS, Railway, Vercel, env vars, release checklist |
 
 ---

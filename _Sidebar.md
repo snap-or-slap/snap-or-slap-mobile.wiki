@@ -37,3 +37,7 @@
 - [🌐 Landing Page](https://snap-or-slap-mobile.vercel.app/)
 - [🎭 Behance Case Study](https://www.behance.net/gallery/247641667/Snap-Or-Slap-A-Mobile-App-for-Social-Habit-Tracker)
 - [📌 Project Board](https://github.com/orgs/snap-or-slap/projects/1)
+- [📦 APK Build](https://expo.dev/accounts/bkmobilesos/projects/MyApp/builds/7e78fbca-7780-4dec-90b7-6934cae6aa95)
+- [🖼️ Poster](https://drive.google.com/drive/folders/1Ix5UyfjznxxsPvKkDBvxZtRiphQmpPta?usp=sharing)
+- [📝 Survey](https://drive.google.com/drive/folders/1kHJX-jNnLlRA00rm7P4avKug2FL-CYL6?usp=sharing)
+- [📱 Màn hình đã code](https://drive.google.com/drive/folders/1ff2FPjfcCX-9XLZdIdtJLOIIDR-B_SXx?usp=sharing)

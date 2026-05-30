@@ -1,33 +1,33 @@
-# A3 — Testing Report
+# A3 — Testing Report (Báo cáo kiểm thử)
 
-This page documents the testing strategy, quality evidence, and current test coverage status for the Snap Or Slap MVP. It is based on the Jest configuration, test files, SonarCloud configuration, README files, and source structure found in the workspace.
+> Trang này mô tả testing strategy, test evidence và coverage status của SnapOrSlap MVP dựa trên Jest config, test files, SonarCloud config và README.
 
 ---
 
-## Testing Goals
+## 1) Testing goals
 
-| Goal | Meaning |
+| Mục tiêu | Ý nghĩa |
 |---|---|
-| Core business logic correctness | Validate auth, challenge lifecycle, check-in rules, friend relationships, notifications, schemas, and services. |
-| API integration stability | Verify route handlers and service-layer behavior around request validation and response shape. |
-| UI state reliability | Test key mobile screens, loading/empty/error states, tab changes, and form behavior. |
-| No major crash in demo flow | Keep onboarding, auth, home, friends, challenge, check-in, notifications, and profile paths testable. |
+| Core logic correctness | Auth, challenge lifecycle, check-in, friends, notifications và validation chạy đúng. |
+| API stability | Route handlers trả đúng status/shape và xử lý lỗi ổn định. |
+| UI state reliability | Màn hình chính render được loading/empty/error/action states. |
+| Demo flow không crash | Onboarding → Auth → Home → Challenge → Check-in → Notification chạy ổn trong demo. |
 
 ---
 
-## Tools and Evidence
+## 2) Tools
 
 | Tool | Scope | Evidence |
 |---|---|---|
-| Jest + jest-expo | Mobile unit/component tests. | `snap-or-slap-mobile/jest.config.js` |
-| React Native Testing Library | Mobile screen/component rendering and interaction tests. | `@testing-library/react-native` in `package.json` |
-| Jest + ts-jest | Backend API/lib tests. | `Backend/jest.config.ts` |
-| SonarCloud | Coverage and code quality import from LCOV. | `sonar-project.properties` in both projects |
-| Manual APK testing | Expected demo validation for installed Android build. | EAS preview APK profile exists in `snap-or-slap-mobile/eas.json`; APK link is TODO. |
+| Jest + jest-expo | Mobile tests. | `snap-or-slap-mobile/jest.config.js` |
+| React Native Testing Library | Render/interact với mobile components. | `@testing-library/react-native` trong `package.json` |
+| Jest + ts-jest | Backend tests. | `Backend/jest.config.ts` |
+| SonarCloud | Import LCOV và quality metrics. | `sonar-project.properties` ở FE/BE |
+| Manual APK testing | Kiểm thử trên Android build thật. | [Expo EAS APK build](https://expo.dev/accounts/bkmobilesos/projects/MyApp/builds/7e78fbca-7780-4dec-90b7-6934cae6aa95) |
 
 ---
 
-## Commands
+## 3) Commands
 
 ### Mobile frontend
 
@@ -39,8 +39,6 @@ npm run test:coverage
 npm run test:ci
 npm run typecheck
 ```
-
-Actual scripts from `snap-or-slap-mobile/package.json`:
 
 | Script | Command |
 |---|---|
@@ -61,8 +59,6 @@ npm run test:coverage:ci
 npm run typecheck
 ```
 
-Actual scripts from `Backend/package.json`:
-
 | Script | Command |
 |---|---|
 | `test` | `jest` |
@@ -74,51 +70,52 @@ Actual scripts from `Backend/package.json`:
 
 ---
 
-## Coverage Configuration
+## 4) Coverage configuration
 
-| Project | Coverage reporters | Thresholds | Evidence path |
+| Project | Reporters | Thresholds | Evidence |
 |---|---|---|---|
 | Mobile | `text`, `lcov`, `html`, `json-summary` | Statements 35%, branches 25%, functions 35%, lines 35% | `snap-or-slap-mobile/jest.config.js` |
 | Backend | `text`, `text-summary`, `html`, `lcov`, `json-summary` | Statements 75%, branches 65%, functions 75%, lines 75% | `Backend/jest.config.ts` |
 
-Coverage output is expected at:
+Generated output hiện có:
 
 - `snap-or-slap-mobile/coverage/lcov.info`
 - `snap-or-slap-mobile/coverage/lcov-report/index.html`
+- `snap-or-slap-mobile/coverage/coverage-summary.json`
 - `Backend/coverage/lcov.info`
 - `Backend/coverage/lcov-report/index.html`
+- `Backend/coverage/coverage-summary.json`
 
-No generated `coverage/lcov.info` file was found in this workspace snapshot, so exact measured percentages are not claimed here.
+Có thể dùng `coverage/lcov-report/index.html` hoặc `coverage/index.html` trong từng repo làm bằng chứng trực quan khi nộp. Để điền số liệu vào docs hoặc import CI/SonarCloud, nên lấy từ `coverage-summary.json` và `lcov.info` vì đây là output có cấu trúc.
 
 ---
 
-## Coverage Summary
+## 5) Coverage summary
 
 | Area | Statements | Branches | Functions | Lines | Evidence path |
 |---|---:|---:|---:|---:|---|
-| Mobile frontend | TODO: run `npm run test:coverage` | TODO | TODO | TODO | `snap-or-slap-mobile/coverage/lcov.info` |
-| Backend | TODO: run `npm run test:coverage:ci` | TODO | TODO | TODO | `Backend/coverage/lcov.info` |
+| Mobile frontend | 92.31% | 77.80% | 83.12% | 92.31% | `snap-or-slap-mobile/coverage/coverage-summary.json`, `snap-or-slap-mobile/coverage/lcov-report/index.html` |
+| Backend | 89.54% | 78.17% | 87.58% | 90.42% | `Backend/coverage/coverage-summary.json`, `Backend/coverage/lcov-report/index.html` |
 
-Target for core modules: at least 70% coverage is recommended for auth, challenge, check-in, friends, notifications, and backend API validation. The backend config already sets a stricter global threshold than this target; the mobile config is currently lower.
+Target khuyến nghị: core modules nên đạt ít nhất 70% coverage. Backend config đã đặt threshold cao hơn; mobile config hiện thấp hơn và nên tăng dần sau khi bổ sung tests.
 
 ---
 
-## Tested Modules Found
+## 6) Tested modules found
 
-### Mobile test files
+### Mobile tests
 
 | Area | Test files |
 |---|---|
 | Onboarding | `src/features/onboarding/__tests__/OnboardingScreen.test.tsx` |
 | Home | `src/features/home/__tests__/HomeScreen.test.tsx` |
-| Auth | `src/features/auth/__tests__/AuthScreens.test.tsx`, `AuthComponents.test.tsx`, `services/__tests__/auth.service.test.ts` |
-| Challenges | `src/features/challenges/__tests__/*`, `screens/__tests__/*`, `components/__tests__/*`, `services/__tests__/*`, `utils/__tests__/*` |
-| Friends | `src/features/friends/screens/__tests__/*`, `components/__tests__/*`, `services/__tests__/friends.service.test.ts`, `utils/__tests__/*` |
-| Profile | `src/features/profile/screens/__tests__/*`, `components/__tests__/*`, `services/__tests__/*` |
-| Notifications | `src/features/notifications/screens/__tests__/NotificationsScreen.test.tsx`, `services/__tests__/notifications.service.test.ts` |
-| Widget | `src/features/widget/services/__tests__/widget.service.test.ts` |
+| Auth | `src/features/auth/__tests__/*`, `services/__tests__/auth.service.test.ts` |
+| Challenges | `src/features/challenges/**/__tests__/*` |
+| Friends | `src/features/friends/**/__tests__/*` |
+| Profile | `src/features/profile/**/__tests__/*` |
+| Notifications | `src/features/notifications/**/__tests__/*` |
 
-### Backend test files
+### Backend tests
 
 | Area | Test files |
 |---|---|
@@ -129,42 +126,42 @@ Target for core modules: at least 70% coverage is recommended for auth, challeng
 | History APIs | `history.test.ts` |
 | Health/Cron APIs | `health.test.ts`, `crons.test.ts` |
 | Profile APIs | `profile.test.ts` |
-| Config, DB, schemas, middleware | `lib/config.test.ts`, `db.test.ts`, `schemas.test.ts`, `middleware.test.ts` |
+| Lib/config/schema/middleware | `lib/config.test.ts`, `db.test.ts`, `schemas.test.ts`, `middleware.test.ts` |
 
 ---
 
-## Manual Test Cases
+## 7) Manual test cases
 
-| Test case ID | Scenario | Steps | Expected result | Status |
+Status dưới đây phản ánh evidence đang có trong workspace/docs. Kết quả pass/fail cuối cùng nên chốt bằng một lần chạy APK final trên thiết bị Android. Evidence màn hình: [Google Drive folder](https://drive.google.com/drive/folders/1ff2FPjfcCX-9XLZdIdtJLOIIDR-B_SXx?usp=sharing).
+
+| ID | Scenario | Steps | Expected result | Status |
 |---|---|---|---|---|
-| MT-01 | Install Android APK | Download APK, allow install from unknown sources, open app. | App launches without crash. | TODO: needs final APK link/test run |
-| MT-02 | Register account | Open app, register with valid email/password/username. | Account is created and setup flow appears. | TODO: manual verification |
-| MT-03 | Login | Login with existing credentials. | User reaches main app after setup checks. | TODO: manual verification |
-| MT-04 | Add friend | Search username, send request, accept from second user. | Accepted friendship appears in friends list. | TODO: manual verification |
-| MT-05 | Create challenge | Create challenge with title, duration, hearts, friends. | Formation challenge appears and invite notification is created. | TODO: manual verification |
-| MT-06 | Join challenge | Open invite notification or formation item and accept. | User becomes accepted member. | TODO: manual verification |
-| MT-07 | Ready/start challenge | Accepted members mark ready and start time is reached. | Challenge transitions to active. | TODO: manual verification |
-| MT-08 | Photo check-in | Open active challenge, take photo, add caption, submit. | Check-in appears in member status/evidence feed. | TODO: manual verification |
-| MT-09 | Nudge/slap | From active challenge, slap a pending member. | Target receives an in-app nudge notification; repeated nudge is blocked. | TODO: manual verification |
-| MT-10 | History | Complete/fail/cancel challenge and open History. | Finished challenge appears with stats/evidence preview. | TODO: manual verification |
-| MT-11 | Offline/backend unavailable | Disable network or use invalid API URL. | App shows recoverable error states, not a crash. | TODO: manual verification |
+| MT-01 | Install APK | Download APK, allow install, open app. | App launch không crash. | Evidence: [APK build](https://expo.dev/accounts/bkmobilesos/projects/MyApp/builds/7e78fbca-7780-4dec-90b7-6934cae6aa95) |
+| MT-02 | Register | Register với email/password/username hợp lệ. | Account tạo thành công, vào setup flow. | Evidence folder |
+| MT-03 | Login | Login với account có sẵn. | Vào main app. | Evidence folder |
+| MT-04 | Add friend | Search username, send request, accept. | Friends list cập nhật. | Evidence folder |
+| MT-05 | Create challenge | Tạo challenge với duration/hearts/friends. | Challenge xuất hiện ở Formation. | Evidence folder |
+| MT-06 | Join challenge | Accept invite. | User trở thành accepted member. | Evidence folder |
+| MT-07 | Photo check-in | Mở active challenge, chụp ảnh, submit. | Check-in hiện trong status/evidence. | Evidence folder |
+| MT-08 | Slap/Nudge | Slap member pending. | Target nhận in-app notification; nudge lặp bị chặn. | Evidence folder |
+| MT-09 | History | Mở challenge đã kết thúc. | History hiển thị stats/evidence. | Evidence folder |
+| MT-10 | Backend unavailable | Đổi API URL sai hoặc tắt mạng. | App hiển thị error state, không crash. | Cần evidence manual riêng nếu giảng viên yêu cầu negative test |
 
 ---
 
-## Gaps and Improvements
+## 8) Gaps & improvements
 
-- Add committed or attached coverage evidence for the final submission.
-- Add E2E testing for auth, create challenge, check-in, and slap/nudge flows.
-- Add camera permission edge-case tests and image upload failure tests.
-- Add offline/network retry tests for API errors.
-- Add push notification tests if push token registration is implemented later.
-- Add CI workflow files to the repository snapshot if GitHub Actions evidence is required for grading; this workspace did not include `.github/workflows`.
-- Align mobile coverage thresholds with the assignment target for core modules after coverage gaps are reduced.
+- Coverage report hiện có trong hai repo; khi nộp nên attach folder/report đúng với commit cuối.
+- Có folder evidence cho màn hình đã code: [Google Drive folder](https://drive.google.com/drive/folders/1ff2FPjfcCX-9XLZdIdtJLOIIDR-B_SXx?usp=sharing).
+- Cần E2E tests cho auth, create challenge, photo check-in, slap/nudge.
+- Cần manual test evidence trên APK thật.
+- Cần test edge cases cho camera permission, image upload failure, network timeout.
+- Nếu yêu cầu CI evidence, cần bổ sung `.github/workflows` vì workspace snapshot hiện không có folder này.
 
 ---
 
-### Navigation
+### Điều hướng
 
-- Previous: [A3 — Source Code](A3-Source-Code)
-- Next: [A3 — User Guide](A3-User-Guide)
+- Trước: [A3 — Source Code](A3-Source-Code)
+- Sau: [A3 — User Guide](A3-User-Guide)
 - Home: [Home](../Home)

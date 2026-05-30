@@ -1,187 +1,161 @@
-# A3 — User Guide
+# A3 — User Guide (Hướng dẫn sử dụng)
 
-This user guide explains how to install and use the Snap Or Slap MVP on Android. It is written for course demo users and testers.
-
-Snap Or Slap is a social habit challenge app where users create squad challenges, submit photo-proof check-ins, and nudge/slap members who have not checked in.
+> Hướng dẫn này dành cho người dùng demo/tester cài APK Android và trải nghiệm SnapOrSlap MVP.
 
 ---
 
-## Supported Platform
+## 1) Nền tảng hỗ trợ
 
-| Platform | Status |
+| Platform | Trạng thái |
 |---|---|
-| Android APK | Supported by the EAS preview build profile in `snap-or-slap-mobile/eas.json`. |
-| Android target version | TODO: confirm final generated native target SDK from the APK/build output. The source `app.json` does not expose a target SDK value. |
-| iOS | Expo iOS script exists, but this assignment guide focuses on Android APK distribution. |
+| Android APK | Có EAS preview profile build APK trong `snap-or-slap-mobile/eas.json`. |
+| iOS | Có script `npm run ios`, nhưng submission hiện tập trung Android APK. |
+| Android target SDK | Xác nhận theo metadata của EAS build nếu giảng viên yêu cầu. |
 
 ---
 
-## Installation Guide
+## 2) Cài đặt APK
 
-1. Download the APK.
-   - TODO: add final APK download link.
-
-2. On Android, allow installation from unknown sources if the device asks for permission.
-
-3. Open the APK file and install it.
-
-4. Open **Snap Or Slap**.
-
-5. Make sure the device has internet access because the app calls the deployed backend API configured in `eas.json`.
+1. Download APK.
+   - [Expo EAS build](https://expo.dev/accounts/bkmobilesos/projects/MyApp/builds/7e78fbca-7780-4dec-90b7-6934cae6aa95)
+2. Trên Android, cho phép cài app từ nguồn ngoài nếu hệ thống hỏi.
+3. Mở file APK và cài đặt.
+4. Mở app **Snap Or Slap**.
+5. Đảm bảo thiết bị có internet vì app gọi backend API.
 
 ---
 
-## Account Guide
+## 3) Tạo tài khoản và đăng nhập
 
 ### Register
 
-1. Open the app.
-2. Continue through onboarding.
-3. Choose create account/register.
-4. Enter email, password, and username.
-5. Submit the form.
-6. Complete the profile and permission setup screens if they appear.
+1. Mở app.
+2. Đi qua onboarding.
+3. Chọn Create Account/Register.
+4. Nhập email, password và username.
+5. Submit.
+6. Hoàn tất profile setup và permission setup nếu app yêu cầu.
 
-Username rules from the backend:
+Username rule từ backend:
 
-- 4-20 characters,
-- letters, numbers, and underscores only,
-- unique username required.
+- 4-20 ký tự,
+- chỉ gồm chữ, số, underscore,
+- phải unique.
 
-Password rule from the backend:
+Password rule:
 
-- minimum 8 characters.
+- tối thiểu 8 ký tự.
 
 ### Login
 
-1. Open the app.
-2. Choose login.
-3. Enter email and password.
-4. Submit.
-5. The app restores the session on future launches using local device storage.
+1. Chọn Login.
+2. Nhập email và password.
+3. Submit.
+4. App lưu session để lần mở sau tự restore.
 
 ---
 
-## Main User Flows
+## 4) Main user flows
 
-### Create Account
+### 4.1 Find / Add Friend
 
-1. Open the app and finish onboarding.
-2. Tap the account creation option.
-3. Enter email, password, and username.
-4. Submit.
-5. Complete profile setup and permissions.
+1. Mở tab **Friends**.
+2. Chọn Add Friend hoặc Find Friends.
+3. Search theo username.
+4. Mở user preview.
+5. Send friend request.
 
-Expected result: the main app opens with bottom navigation.
+Kết quả mong đợi: request ở trạng thái pending cho tới khi người kia accept.
 
-### Find and Add Friend
+### 4.2 Accept Friend Request
 
-1. Open the **Friends** tab.
-2. Tap the add/find friend action.
-3. Search by username.
-4. Open the user preview.
-5. Send a friend request.
+1. Mở tab **Friends**.
+2. Mở Friend Requests.
+3. Xem incoming requests.
+4. Accept hoặc decline.
 
-Expected result: the request is sent and appears as pending until accepted.
+Kết quả mong đợi: user được accept xuất hiện trong friends list.
 
-### Accept Friend Request
+### 4.3 Create Challenge
 
-1. Open the **Friends** tab.
-2. Open friend requests.
-3. Review incoming requests.
-4. Accept or decline.
-
-Expected result: accepted users appear in the friends list.
-
-### Create Challenge
-
-1. Open the **Challenges** tab.
+1. Mở tab **Challenges**.
 2. Tap **Create Challenge**.
-3. Enter challenge name, description, task instruction, and optional cover URL.
-4. Choose schedule, duration, reset time, and frequency.
-5. Set total hearts, max members, and privacy.
-6. Invite friends if needed.
-7. Review and submit.
+3. Nhập challenge name, description, task instruction và cover URL nếu có.
+4. Chọn schedule, duration, reset time và frequency.
+5. Cấu hình total hearts, max members, privacy.
+6. Invite friends nếu cần.
+7. Review và submit.
 
-Expected result: the challenge appears in the Formation segment.
+Kết quả mong đợi: challenge xuất hiện ở Formation.
 
-### Invite Friend to Challenge
+### 4.4 Join Challenge
 
-1. Open a formation challenge.
-2. Use the invite friends action.
-3. Select friends.
-4. Submit invites.
+1. Mở challenge invite từ Notifications hoặc Formation list.
+2. Accept invite.
+3. Mark ready nếu challenge yêu cầu.
 
-Expected result: invited users receive an in-app challenge invite notification.
+Kết quả mong đợi: user trở thành accepted member; challenge có thể chuyển Active khi đủ điều kiện.
 
-### Join Challenge
+### 4.5 Photo Check-in
 
-1. Open the invite from the challenge list or notification.
-2. Accept the challenge invite.
-3. Mark yourself ready if required.
-
-Expected result: the challenge is visible as a joined challenge. When rules are satisfied, it can become active.
-
-### Perform Photo Check-in
-
-1. Open an active challenge.
-2. Tap the check-in action.
-3. Grant camera permission if prompted.
-4. Take a photo.
-5. Add an optional caption.
+1. Mở active challenge.
+2. Tap check-in action.
+3. Grant camera permission nếu được hỏi.
+4. Chụp ảnh proof.
+5. Thêm caption nếu muốn.
 6. Submit.
 
-Expected result: the app uploads the proof image, records the check-in, and returns to challenge detail with updated status.
+Kết quả mong đợi: proof được upload, check-in được lưu, Challenge Detail cập nhật trạng thái.
 
-### View Today Status and Progress
+### 4.6 View Progress
 
-1. Open the **Challenges** tab.
-2. Open an active challenge.
-3. Review hearts, cycle/progress, member statuses, and evidence feed/gallery.
+1. Mở tab **Challenges**.
+2. Mở active challenge.
+3. Xem Hearts, cycle/progress, member status và evidence feed/gallery.
 
-Expected result: checked-in members show done status; pending members can be nudged if allowed.
+Kết quả mong đợi: member đã check-in có status done; member pending có thể được nudge nếu hợp lệ.
 
-### Nudge / Slap Member
+### 4.7 Slap / Nudge Member
 
-1. Open an active challenge.
-2. Find a member who has not checked in for the current cycle.
-3. Tap the slap/nudge action.
+1. Mở active challenge.
+2. Tìm member chưa check-in trong cycle hiện tại.
+3. Tap Slap/Nudge.
 
-Expected result: the target member receives an in-app nudge notification. The app prevents nudging yourself, nudging someone already checked in, or repeatedly nudging the same member in the same cycle.
+Kết quả mong đợi: target nhận in-app notification. App/backend chặn self-nudge, chặn nudge người đã check-in và chặn nudge lặp trong cùng cycle.
 
-### View History
+### 4.8 View History
 
-1. Open the **Challenges** tab.
-2. Switch to the **History** segment.
-3. Open a finished, failed, or cancelled challenge.
+1. Mở tab **Challenges**.
+2. Chuyển sang **History**.
+3. Mở challenge đã completed, failed hoặc cancelled.
 
-Expected result: history detail shows result information, stats, and available evidence preview.
+Kết quả mong đợi: app hiển thị kết quả, stats và evidence preview.
 
 ---
 
-## Troubleshooting
+## 5) Troubleshooting
 
-| Problem | What to check |
+| Vấn đề | Cách kiểm tra |
 |---|---|
-| Cannot login | Confirm email/password, backend availability, and that the account is active. |
-| Username rejected | Use 4-20 characters with only letters, numbers, and underscores. |
-| Cannot upload image | Check internet connection, backend availability, Cloudinary configuration, and image size/type. The backend allows JPG, PNG, and WEBP up to 5 MB. |
-| Camera permission issue | Open Android app settings and allow camera permission for Snap Or Slap. |
-| Backend unavailable | The app may show loading/error states. Confirm `EXPO_PUBLIC_API_BASE_URL` points to the deployed backend. |
-| Challenge not active | Formation challenges require accepted members, readiness, and start time conditions before active behavior applies. |
-| Slap button disabled | The member may already be checked in, the challenge may not be active, or the current user may be trying to slap themselves. |
-| App not updating | Install the latest APK or confirm Expo Updates configuration if OTA updates are being used. |
+| Không login được | Kiểm tra email/password, backend availability và account có active không. |
+| Username bị từ chối | Dùng 4-20 ký tự, chỉ chữ/số/underscore. |
+| Không upload ảnh | Kiểm tra internet, backend, Cloudinary config, image type/size. Backend hỗ trợ JPG, PNG, WEBP tối đa 5 MB. |
+| Camera permission lỗi | Vào Android App Settings và cấp quyền camera cho Snap Or Slap. |
+| Backend unavailable | App sẽ hiện loading/error state. Kiểm tra `EXPO_PUBLIC_API_BASE_URL`. |
+| Challenge chưa active | Formation cần đủ accepted members, ready state và start time. |
+| Slap button disabled | Member có thể đã check-in, challenge chưa active, hoặc user đang cố slap chính mình. |
+| App không cập nhật | Cài APK mới nhất hoặc kiểm tra cấu hình Expo Updates nếu dùng OTA. |
 
 ---
 
-## Privacy Note
+## 6) Privacy note
 
-Photo evidence is used as check-in proof inside the challenge context. Users should avoid uploading sensitive, private, or unsafe images. The MVP stores proof image URLs and in-app social data on the backend, so demo data should be treated as shared project data.
+Ảnh proof dùng để chứng minh check-in trong phạm vi challenge. Người dùng không nên upload ảnh nhạy cảm hoặc riêng tư. Dữ liệu demo nên được xem là dữ liệu chia sẻ trong phạm vi dự án.
 
 ---
 
-### Navigation
+### Điều hướng
 
-- Previous: [A3 — Testing Report](A3-Testing-Report)
-- Next: [A3 — Deployment](A3-Deployment)
+- Trước: [A3 — Testing Report](A3-Testing-Report)
+- Sau: [A3 — Deployment](A3-Deployment)
 - Home: [Home](../Home)
