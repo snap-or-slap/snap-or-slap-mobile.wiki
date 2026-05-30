@@ -11,14 +11,14 @@
 
 | Thành tố | Nội dung tóm tắt |
 | --- | --- |
-| **1. Vấn đề (Problems)** | (1) Tự rèn luyện dễ bỏ cuộc vì không có hậu quả xã hội. (2) Widget ảnh dễ “vô nghĩa” và thành “không gian chết”. (3) Habit tracker hiện tại rườm rà, tốn công quản lý. |
-| **2. Khách hàng/người dùng (Customers/Users)** | Thị trường mục tiêu: **Sinh viên đại học (19–22)** tại thành phố lớn. Đặc trưng: thích tương tác “cà khịa”, sợ trễ deadline nhưng hay trì hoãn; phù hợp với văn hoá nhóm và widget. |
+| **1. Vấn đề (Problems)** | (1) Tự rèn luyện dễ bỏ cuộc vì không có hậu quả xã hội. (3) Habit tracker hiện tại rườm rà, tốn công quản lý. |
+| **2. Khách hàng/người dùng (Customers/Users)** | Thị trường mục tiêu: **Sinh viên đại học (19–22)** tại thành phố lớn. Đặc trưng: thích tương tác “cà khịa”, sợ trễ deadline nhưng hay trì hoãn; phù hợp với văn hoá nhóm. |
 | **3. Kênh phân phối (Channels)** | Viral: TikTok/Reels (tình huống “Slap” hài hước). Direct: mời qua group chat Zalo/Messenger/Discord (viral loop). Retention: widget hiện diện 24/7 trên màn hình chính. |
-| **4. Giải pháp (Solutions)** | (1) **Shared-state engine + P2P Slap**: Squad Hearts + nhắc nhở trực tiếp. (2) **State-driven widget**: widget đổi màu xanh/đỏ theo trạng thái nhóm. (3) **Peer-review**: duyệt chéo ảnh, tự giám sát nhau. |
+| **4. Giải pháp (Solutions)** | **Shared-state engine + P2P Slap**: Squad Hearts + nhắc nhở trực tiếp |
 | **5. Lợi thế (Advantages)** | Định vị độc nhất: **áp lực thực thi cao + tương tác xã hội cao**. Moat: **micro-closed network effect** (khó kéo cả nhóm rời đi) + **độc quyền “slot” widget** trên màn hình chính. |
 | **6. Chi phí (Costs)** | Build: nhân sự core + phí Apple/Google. Run: real-time DB, cloud storage/CDN, OTP SMS, push. Grow: campus ambassadors + sản xuất nội dung meme/viral. Có điểm tiết kiệm nhờ peer-review (không cần AI/ML). |
 | **7. Giá trị (Value)** | (1) Giúp người dùng duy trì kỷ luật cá nhân lâu hơn. (2) Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán. (3) Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn. |
-| **8. Chỉ số (Metrics)** | Proofs > 100; 3–5 squad hoạt động > 7 ngày; Slap > 150; widget refresh > 500; critical bugs < 3; feedback chất lượng > 10. |
+| **8. Chỉ số (Metrics)** | Proofs > 100; 3–5 squad hoạt động > 7 ngày; Slap > 150; critical bugs < 3; feedback chất lượng > 10. |
 | **9. Doanh thu (Revenue)** | Hybrid: **IAP** (tim hồi sinh, âm thanh slap) + **Freemium/Subscription PRO** (mở rộng quy mô nhóm, tính năng nâng cao). |
 
 ![Bảng Business Canvas cho dự án Snap Or Slap](images/business-canvas/business-canvas-table.png)
@@ -82,14 +82,12 @@
 | Pain point | Giải pháp | Tác động chính |
 | --- | --- | --- |
 | Cô độc, dễ bỏ cuộc | **Shared-state engine (Squad Hearts) + P2P Slap** | Tạo áp lực xã hội “đúng lúc” và có hậu quả nhóm |
-| Widget thụ động, vô nghĩa | **State-driven widget (xanh/đỏ theo realtime state)** | Widget trở thành bảng trạng thái hành động, không phụ thuộc việc “có ảnh mới” |
 | App rườm rà, mệt quản lý | **Peer-review phi tập trung (Reject)** | Chống gian lận và giữ tính nhẹ mà không cần AI phức tạp |
 
-### 4.2 Ba cơ chế cốt lõi (định nghĩa ngắn)
+### 4.2 Hai cơ chế cốt lõi (định nghĩa ngắn)
 
 - **Shared-state engine:** tiến độ cá nhân gắn vào biến trạng thái nhóm (**Squad Hearts**).  
 - **P2P Slap:** người dùng có quyền kích hoạt nhắc nhở trực tiếp (push ưu tiên cao) tới người đang PENDING gần giờ reset.  
-- **Peer-review (Reject):** thành viên trong squad tự xác thực ảnh check-in; ảnh có thể bị reject và buộc làm lại.
 
 ---
 
@@ -118,8 +116,7 @@ Hai trục thị trường:
 
 ### 6.2 Defensive moats (rào cản gia nhập)
 
-1) **Micro-closed network effect → switching cost theo nhóm:** đối thủ phải thuyết phục cả squad chuyển app, không chỉ một cá nhân.  
-2) **Độc quyền slot widget trên màn hình chính:** màn hình chính là tài nguyên hữu hạn; khi SOS đã chiếm chỗ, đối thủ khó “chen vào” bằng trải nghiệm hiển thị thụ động 24/7.
+**Micro-closed network effect → switching cost theo nhóm:** đối thủ phải thuyết phục cả squad chuyển app, không chỉ một cá nhân.  
 
 ---
 
@@ -127,7 +124,7 @@ Hai trục thị trường:
 
 | Nhóm chi phí | Hạng mục chính | Ghi chú |
 | --- | ---| --- |
-| **Build (R&D)** | Mobile (widget + camera), backend realtime, UI/UX gamification; phí Apple/Google | Chi phí nền tảng bắt buộc |
+| **Build (R&D)** | Mobile (camera), backend realtime, UI/UX gamification; phí Apple/Google | Chi phí nền tảng bắt buộc |
 | **Run (Ops)** | Real-time DB (Firestore/DynamoDB), storage + CDN (S3/CloudFront), OTP SMS, push notification | Tăng theo người dùng & tần suất check-in |
 | **Grow (Growth)** | Campus ambassadors, seeding/meme content, đảm bảo push ưu tiên cao | Tối ưu CAC thấp nhờ viral loop |
 
@@ -173,7 +170,7 @@ SnapOrSlap giảm ma sát thao tác trong quá trình duy trì thói quen, nhưn
 |---|---|---|
 | Giúp người dùng duy trì kỷ luật cá nhân lâu hơn | Người dùng bớt tự thỏa hiệp, có thêm ràng buộc đủ mạnh để duy trì thói quen | Shared Hearts, Game Over logic, Group Challenge, Step-based progression |
 | Giúp việc xây dựng thói quen bớt cô đơn và bớt nhàm chán | Người dùng cảm thấy mình không cố gắng một mình, có thêm động lực và nhịp sống cho challenge | Squad-based challenge, Slap reminders, Peer visibility, Shared progress |
-| Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn | Người dùng check-in nhanh, nhìn tiến độ rõ, nhưng vẫn có cơ chế giữ tính xác thực | In-app Camera, One-photo Proof, Peer Review / Reject, Home Screen Widget |
+| Giúp check-in và theo dõi tiến độ trở nên nhanh, rõ và đáng tin hơn | Người dùng check-in nhanh, nhìn tiến độ rõ, nhưng vẫn có cơ chế giữ tính xác thực | In-app Camera, One-photo Proof |
 
 ### Khung tuyên bố giá trị (Value Proposition Canvas)
 

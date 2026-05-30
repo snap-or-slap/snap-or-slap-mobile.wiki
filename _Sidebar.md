@@ -1,4 +1,4 @@
-## ⚡ SnapOrSlap Docs
+## SnapOrSlap Docs
 
 ### Chung
 - [[🏠 Home|Home]]
@@ -16,22 +16,24 @@
 
 ---
 
-### Assignment 2 — Design (Coming soon)
-- [[1. Architecture|A2 Architecture]]
-- [[2. Database|A2 Database]]
-- [[3. Wireframes|A2 Wireframes]]
-- [[4. API Docs|A2 API Docs]]
+### Assignment 2 — Design
+- [[1. Architecture|A2-Architecture]]
+- [[2. Database|A2-Database]]
+- [[3. Wireframes|A2-Wireframes]]
+- [[4. API Docs|A2-API-Docs]]
 
 ---
 
-### Assignment 3 — Development (Coming soon)
-- [1. Source Code](https://github.com/snap-or-slap/snap-or-slap-mobile)
-- [[2. Testing Report|A3 Testing Report]]
-- [[3. User Guide|A3 User Guide]]
-- [[4. Deployment|A3 Deployment]]
+### Assignment 3 — Development
+- [[1. Source Code|A3-Source-Code]]
+- [[2. Testing Report|A3-Testing-Report]]
+- [[3. User Guide|A3-User-Guide]]
+- [[4. Deployment|A3-Deployment]]
 
 ---
 
 ### Resources
 - [🎨 Figma Design](https://www.figma.com/design/m0U0raXlIDOen0NE9AZZvS/Mobile-Assignment?node-id=18-2&t=d5wV2McnSlRTfyMf-1)
+- [🌐 Landing Page](https://snap-or-slap-mobile.vercel.app/)
+- [🎭 Behance Case Study](https://www.behance.net/gallery/247641667/Snap-Or-Slap-A-Mobile-App-for-Social-Habit-Tracker)
 - [📌 Project Board](https://github.com/orgs/snap-or-slap/projects/1)

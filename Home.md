@@ -4,7 +4,7 @@
 
 <img src="images/brandings/snap-or-slap-logo.svg" alt="SnapOrSlap Logo" width="140"/>
 
-# 📸 SnapOrSlap (SOS) — Mobile Project Wiki
+# SnapOrSlap (SOS) — Mobile Project Wiki
 
 **Snap to prove — Slap to move**
 
@@ -17,12 +17,33 @@
 <a href="https://github.com/snap-or-slap/snap-or-slap-mobile">Mobile Repository</a>
 •
 <a href="https://github.com/snap-or-slap/.github">.github Repository</a>
+•
+<a href="https://snap-or-slap-mobile.vercel.app/">Landing Page</a>
+•
+<a href="https://www.behance.net/gallery/247641667/Snap-Or-Slap-A-Mobile-App-for-Social-Habit-Tracker">Behance</a>
 
 </div>
 
 ---
 
-## 1) Bắt đầu từ đâu?
+## 1) Project Summary
+
+**Snap Or Slap** is a social habit challenge mobile app. The MVP turns a personal commitment into a squad accountability game through photo-proof check-ins, group challenge status, shared hearts, and playful slap/nudge reminders.
+
+| Key link | URL |
+|---|---|
+| GitHub organization | [snap-or-slap](https://github.com/snap-or-slap) |
+| Mobile repository | [snap-or-slap-mobile](https://github.com/snap-or-slap/snap-or-slap-mobile) |
+| Landing page | [snap-or-slap-mobile.vercel.app](https://snap-or-slap-mobile.vercel.app/) |
+| Behance case study | [Snap Or Slap case study](https://www.behance.net/gallery/247641667/Snap-Or-Slap-A-Mobile-App-for-Social-Habit-Tracker) |
+| Figma design | [SOS App](https://www.figma.com/design/m0U0raXlIDOen0NE9AZZvS/SOS-App?t=gn6b0CzlxZMW7yDE-0) |
+| APK | TODO: add final APK download link |
+| Survey | TODO: add survey link |
+| Poster | TODO: add poster link |
+
+---
+
+## 2) Bắt đầu từ đâu?
 
 - **A1 — Project Overview**:  
   [[A1 Project Overview]]
@@ -33,17 +54,17 @@
 
 ---
 
-## 2) Trạng thái dự án (Project Status)
+## 3) Trạng thái dự án (Project Status)
 
 | Milestone | Trạng thái | Hạn chót |
 |---|---|---|
 | **Assignment 1 — Inception** | 🟢 **Ready for Review** | *(07/03/2026)* |
-| **Assignment 2 — Design** | 🟡 *In Progress* | *(dd/mm/yyyy)* |
-| **Assignment 3 — Development** | ⚪ *Pending* | *(dd/mm/yyyy)* |
+| **Assignment 2 — Design** | 🟢 **Ready for Review** | *(dd/mm/yyyy)* |
+| **Assignment 3 — Development** | 🟢 **Ready for Review** | *(dd/mm/yyyy)* |
 
 ---
 
-## 3) Điều hướng tài liệu (Quick Navigation)
+## 4) Điều hướng tài liệu (Quick Navigation)
 
 ### Assignment 1 — Inception & Research
 
@@ -55,24 +76,29 @@
 | 4 | [[A1 MVP Features]] | Impact–Effort, ưu tiên MVP |
 | 5 | [[A1 User Flows]] | Mermaid flows theo SRS |
 
-### Assignment 2 — System Design (Coming soon)
+### Assignment 2 — Design
 
-- Architecture Diagram
-- Database Schema
-- Wireframes & UI
-- API Docs
+| Mục | Link | Nội dung |
+|---:|---|---|
+| 1 | [A2 Architecture](assignment-02/A2-Architecture) | System architecture, mobile layers, feature mapping |
+| 2 | [A2 Database](assignment-02/A2-Database) | PostgreSQL schema, ERD, data lifecycle |
+| 3 | [A2 Wireframes](assignment-02/A2-Wireframes) | UI/UX design, screen inventory, prototype links |
+| 4 | [A2 API Docs](assignment-02/A2-API-Docs) | API groups, endpoint table, request/response examples |
 
-### Assignment 3 — Development (Coming soon)
+### Assignment 3 — Development
 
-- Testing Report
-- User Guide
-- Deployment Notes
+| Mục | Link | Nội dung |
+|---:|---|---|
+| 1 | [A3 Source Code](assignment-03/A3-Source-Code) | Implemented source structure and feature flows |
+| 2 | [A3 Testing Report](assignment-03/A3-Testing-Report) | Test strategy, test files, coverage evidence/TODOs |
+| 3 | [A3 User Guide](assignment-03/A3-User-Guide) | Android install guide and app usage flows |
+| 4 | [A3 Deployment](assignment-03/A3-Deployment) | EAS, Railway, Vercel, env vars, release checklist |
 
 ---
 
 <a id="team"></a>
 
-## 4) Nhóm phát triển (Development Team)
+## 5) Nhóm phát triển (Development Team)
 
 | STT | Họ và tên | MSSV | GitHub | Ghi chú |
 | ---: | --- | ---: | --- | --- |
@@ -84,7 +110,7 @@
 
 ---
 
-## 5) Quy ước tài liệu (Documentation Structure)
+## 6) Quy ước tài liệu (Documentation Structure)
 
 | Thư mục / File | Vai trò |
 | --- | --- |
