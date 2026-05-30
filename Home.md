@@ -57,11 +57,11 @@
 
 ## 3) Trạng thái dự án (Project Status)
 
-| Milestone | Trạng thái | Hạn chót |
-|---|---|---|
-| **Assignment 1 — Inception** | 🟢 **Ready for Review** | *(07/03/2026)* |
-| **Assignment 2 — Design** | 🟢 **Ready for Review** | *(dd/mm/yyyy)* |
-| **Assignment 3 — Development** | 🟢 **Ready for Review** | *(dd/mm/yyyy)* |
+| Milestone | Trạng thái | Opened | Due |
+|---|---|---|---|
+| **Assignment 1 — Inception** | ✅ **Đã hoàn thành** | 01/03/2026 00:00 | 08/03/2026 00:00 |
+| **Assignment 2 — Design** | ✅ **Đã hoàn thành** | 19/02/2026 00:00 | 15/04/2026 23:59 |
+| **Assignment 3 — Development** | ✅ **Đã hoàn thành** | 19/02/2026 00:00 | 25/05/2026 23:59 |
 
 ---
 
